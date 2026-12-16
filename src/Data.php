@@ -145,6 +145,7 @@ final class Data {
 													'margin-block', 'margin-block-start', 'margin-block-end', 'margin-inline', 'margin-inline-start', 'margin-inline-end',
 													'padding-block', 'padding-block-start', 'padding-block-end', 'padding-inline', 'padding-inline-start', 'padding-inline-end',
 													'border-block', 'border-block-start', 'border-block-end', 'border-block-width', 'border-inline', 'border-inline-start', 'border-inline-end', 'border-inline-width',
+													'border-block-start-width', 'border-block-end-width', 'border-inline-start-width', 'border-inline-end-width',
 													'scroll-margin', 'scroll-padding',
 													'contain-intrinsic-size', 'contain-intrinsic-width', 'contain-intrinsic-height'];
 
@@ -357,6 +358,37 @@ final class Data {
 		$data['csstidy']['shorthands']['border-width'] = ['border-top-width','border-right-width','border-bottom-width','border-left-width'];
 		$data['csstidy']['shorthands']['margin'] = ['margin-top','margin-right','margin-bottom','margin-left'];
 		$data['csstidy']['shorthands']['padding'] = ['padding-top','padding-right','padding-bottom','padding-left'];
+		// css-inset-3: same top/right/bottom/left order as margin/padding
+		$data['csstidy']['shorthands']['inset'] = ['top','right','bottom','left'];
+
+		/**
+		 * CSS4 two-value shorthands: <a> <b> where one value means both
+		 * (gap, place-*, logical property pairs and overscroll-behavior).
+		 * Kept in a separate table from the 4-value shorthands because the
+		 * collapse/expand rules differ (never 3 or 4 values).
+		 * @global array $data['csstidy']['shorthands_2']
+		 * @see Optimiser::dissolve_2value_shorthands()
+		 * @see Optimiser::merge_2value_shorthands()
+		 */
+		$data['csstidy']['shorthands_2'] = [
+			'gap' => ['row-gap', 'column-gap'],
+			'margin-block' => ['margin-block-start', 'margin-block-end'],
+			'margin-inline' => ['margin-inline-start', 'margin-inline-end'],
+			'padding-block' => ['padding-block-start', 'padding-block-end'],
+			'padding-inline' => ['padding-inline-start', 'padding-inline-end'],
+			'inset-block' => ['inset-block-start', 'inset-block-end'],
+			'inset-inline' => ['inset-inline-start', 'inset-inline-end'],
+			'border-block-width' => ['border-block-start-width', 'border-block-end-width'],
+			'border-block-style' => ['border-block-start-style', 'border-block-end-style'],
+			'border-block-color' => ['border-block-start-color', 'border-block-end-color'],
+			'border-inline-width' => ['border-inline-start-width', 'border-inline-end-width'],
+			'border-inline-style' => ['border-inline-start-style', 'border-inline-end-style'],
+			'border-inline-color' => ['border-inline-start-color', 'border-inline-end-color'],
+			'overscroll-behavior' => ['overscroll-behavior-x', 'overscroll-behavior-y'],
+			'place-content' => ['align-content', 'justify-content'],
+			'place-items' => ['align-items', 'justify-items'],
+			'place-self' => ['align-self', 'justify-self'],
+		];
 
 		$data['csstidy']['radius_shorthands']['border-radius'] = ['border-top-left-radius','border-top-right-radius','border-bottom-right-radius','border-bottom-left-radius'];
 		$data['csstidy']['radius_shorthands']['-webkit-border-radius'] = ['-webkit-border-top-left-radius','-webkit-border-top-right-radius','-webkit-border-bottom-right-radius','-webkit-border-bottom-left-radius'];
@@ -799,6 +831,27 @@ final class Data {
 		$data['csstidy']['all_properties']['transition-behavior'] = 'CSS4.0';
 		$data['csstidy']['all_properties']['interactivity'] = 'CSS4.0';
 		$data['csstidy']['all_properties']['field-sizing'] = 'CSS4.0';
+		// longhands used by the CSS4 two-value shorthands (issue #97 phase 3):
+		// they must be known too, else discard_invalid_properties would eat
+		// them before merge_2value_shorthands() can re-merge them
+		$data['csstidy']['all_properties']['align-content'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['align-items'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['align-self'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['justify-content'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['justify-items'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['justify-self'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block-start-width'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block-end-width'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block-start-style'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block-end-style'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block-start-color'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block-end-color'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline-start-width'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline-end-width'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline-start-style'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline-end-style'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline-start-color'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline-end-color'] = 'CSS4.0';
 
 
 		/**

@@ -117,6 +117,7 @@ class Optimiser {
 					foreach ($value as $selector => $value1) {
 						$this->css[$medium][$selector] = $this->merge_4value_shorthands($this->css[$medium][$selector]);
 						$this->css[$medium][$selector] = $this->merge_4value_radius_shorthands($this->css[$medium][$selector]);
+						$this->css[$medium][$selector] = $this->merge_2value_shorthands($this->css[$medium][$selector]);
 
 						if ($this->parser->get_cfg('optimise_shorthands') < 2) {
 							continue;
@@ -145,9 +146,10 @@ class Optimiser {
 	 */
 	public function value() {
 		$shorthands = & $this->parser->data['csstidy']['shorthands'];
+		$shorthands2 = & $this->parser->data['csstidy']['shorthands_2'];
 
 		// optimise shorthand properties
-		if (isset($shorthands[$this->property])) {
+		if (isset($shorthands[$this->property]) || isset($shorthands2[$this->property])) {
 			$temp = $this->shorthand($this->value); // FIXME - move
 			if ($temp != $this->value) {
 				$this->parser->log('Optimised shorthand notation (' . $this->property . '): Changed "' . $this->value . '" to "' . $temp . '"', 'Information');
@@ -168,6 +170,7 @@ class Optimiser {
 	 */
 	public function shorthands() {
 		$shorthands = & $this->parser->data['csstidy']['shorthands'];
+		$shorthands2 = & $this->parser->data['csstidy']['shorthands_2'];
 
 		if (!$this->parser->get_cfg('optimise_shorthands') || $this->parser->get_cfg('preserve_css')) {
 			return;
@@ -184,6 +187,16 @@ class Optimiser {
 		if (isset($shorthands[$this->property])) {
 			$this->parser->merge_css_blocks($this->at, $this->selector, $this->dissolve_4value_shorthands($this->property, $this->value));
 			if (is_array($shorthands[$this->property])) {
+				$this->css[$this->at][$this->selector][$this->property] = '';
+			}
+		}
+		// CSS4 two-value shorthands (gap, place-*, logical pairs):
+		// dissolve into longhands so later longhand overrides cascade correctly,
+		// merge_2value_shorthands() puts them back together in postparse()
+		if (isset($shorthands2[$this->property])) {
+			$dissolved = $this->dissolve_2value_shorthands($this->property, $this->value);
+			if ($dissolved !== null) {
+				$this->parser->merge_css_blocks($this->at, $this->selector, $dissolved);
 				$this->css[$this->at][$this->selector][$this->property] = '';
 			}
 		}
@@ -795,6 +808,89 @@ class Optimiser {
 		return $return;
 	}
 	/**
+	 * Dissolves a CSS4 two-value shorthand like `gap:10px 20px` or
+	 * `place-content:center` into its two longhands.
+	 * The opposite of merge_2value_shorthands().
+	 * @param string $property
+	 * @param string $value
+	 * @return array|null [longhand => value, ...] or null when the value
+	 *                    cannot be safely split (more than 2 space separated
+	 *                    parts, e.g. `place-items:center legacy right`)
+	 * @see merge_2value_shorthands()
+	 */
+	public function dissolve_2value_shorthands($property, $value) {
+		$shorthands = & $this->parser->data['csstidy']['shorthands_2'];
+		if (!isset($shorthands[$property]) || !is_array($shorthands[$property]) || count($shorthands[$property]) !== 2) {
+			return null;
+		}
+
+		$important = '';
+		if ($this->parser->is_important($value)) {
+			$value = $this->parser->gvw_important($value);
+			$important = '!important';
+		}
+		$values = preg_split('/\s+/', trim($value), -1, PREG_SPLIT_NO_EMPTY);
+
+		// more than two parts: not a (2)value shorthand anymore, keep as written
+		if (count($values) > 2) {
+			return null;
+		}
+		if (count($values) === 0) {
+			return null;
+		}
+
+		list($first, $second) = $shorthands[$property];
+		return [
+			$first => $values[0] . $important,
+			$second => (isset($values[1]) ? $values[1] : $values[0]) . $important,
+		];
+	}
+
+	/**
+	 * Re-merges CSS4 two-value shorthands from their longhands,
+	 * the opposite of dissolve_2value_shorthands().
+	 * Only applies when BOTH longhands of a pair are present, so
+	 * standalone longhands are never rewritten.
+	 * @param array $array
+	 * @param array|null $shorthands
+	 * @return array
+	 * @see dissolve_2value_shorthands()
+	 */
+	public function merge_2value_shorthands($array, $shorthands = null) {
+		if (is_null($shorthands)) {
+			$shorthands = & $this->parser->data['csstidy']['shorthands_2'];
+		}
+
+		$return = $array;
+		foreach ($shorthands as $property => $parts) {
+			if (!is_array($parts) || count($parts) !== 2) {
+				continue;
+			}
+			list($first, $second) = $parts;
+			if (!isset($array[$first]) || !isset($array[$second])) {
+				continue;
+			}
+
+			$important = '';
+			$values = [];
+			foreach ([$first, $second] as $longhand) {
+				$val = $array[$longhand];
+				if ($this->parser->is_important($val)) {
+					$important = '!important';
+					$val = $this->parser->gvw_important($val);
+				}
+				$values[] = trim($val);
+			}
+			// collapse `x x` to a single value
+			$merged = ($values[0] === $values[1]) ? $values[0] : implode(' ', $values);
+
+			$return[$property] = $merged . $important;
+			unset($return[$first], $return[$second]);
+		}
+		return $return;
+	}
+
+	/**
 	 * Dissolve background property
 	 * @param string $str_value
 	 * @return array
@@ -1272,6 +1368,15 @@ class Optimiser {
 		return $this->reverse_left_and_right_4value_radius_shorthands('border-radius', $value);
 	}
 
+
+	/**
+	 * Reversing inset shorthands (CSS4, same top/right/bottom/left order as margin)
+	 * @param string $value
+	 * @return string
+	 */
+	public function reverse_left_and_right_inset($value) {
+		return $this->reverse_left_and_right_4value_shorthands('inset', $value);
+	}
 
 	/**
 	 * Reversing background shorthands
