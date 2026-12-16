@@ -46,15 +46,15 @@ class Optimiser {
 
 	/**
 	 * csstidy object
-	 * @var object
+	 * @var Parser
 	 */
 	public $parser;
-	public $css;
-	public $sub_value;
-	public $at;
-	public $selector;
-	public $property;
-	public $value;
+	public array $css = array();
+	public string $sub_value = '';
+	public string $at = '';
+	public string $selector = '';
+	public string $property = '';
+	public string $value = '';
 
 	/**
 	 * Constructor
@@ -1320,7 +1320,7 @@ class Optimiser {
 		if (stripos($value, 'left') === false and stripos($value, 'right') === false) {
 			$values = $this->explode_ws(' ', trim($value));
 			$values = array_map('trim', $values);
-			$values = array_filter($values, function ($v) { return strlen($v);});
+			$values = array_filter($values, fn ($v) => strlen($v));
 			$values = array_values($values);
 			if (count($values) == 1) {
 				if (in_array($value, array('center', 'top', 'bottom', 'inherit', 'initial', 'unset'))) {

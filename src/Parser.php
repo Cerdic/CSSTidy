@@ -62,24 +62,24 @@ class Parser {
 	 * @var array
 	 * @access public
 	 */
-	public $css = array();
+	public array $css = array();
 	/**
 	 * Saves the parsed CSS (raw)
 	 * @var array
 	 * @access private
 	 */
-	public $tokens = array();
+	public array $tokens = array();
 	/**
 	 * Printer class
 	 * @see Printer
-	 * @var object
+	 * @var Printer|null
 	 * @access public
 	 */
 	public $print;
 	/**
 	 * Optimiser class
 	 * @see Optimiser
-	 * @var object
+	 * @var Optimiser
 	 * @access private
 	 */
 	public $optimise;
@@ -88,25 +88,25 @@ class Parser {
 	 * @var string
 	 * @access private
 	 */
-	public $charset = '';
+	public string $charset = '';
 	/**
 	 * Saves all @import URLs
 	 * @var array
 	 * @access private
 	 */
-	public $import = array();
+	public array $import = array();
 	/**
 	 * Saves the namespace
 	 * @var string
 	 * @access private
 	 */
-	public $namespace = '';
+	public string $namespace = '';
 	/**
 	 * Contains the version of csstidy
 	 * @var string
 	 * @access private
 	 */
-	public $version = self::VERSION;
+	public string $version = self::VERSION;
 
 	/**
 	 * The library version
@@ -117,7 +117,7 @@ class Parser {
 	 * @var array
 	 * @access private
 	 */
-	public $settings = array();
+	public array $settings = array();
 	/**
 	 * Saves the parser-status.
 	 *
@@ -132,44 +132,44 @@ class Parser {
 	 * @var string
 	 * @access private
 	 */
-	public $status = 'is';
+	public string $status = 'is';
 	/**
 	 * Saves the current at rule (@media)
 	 * @var string
 	 * @access private
 	 */
-	public $at = '';
+	public string $at = '';
 	/**
 	 * Saves the at rule for next selector (during @font-face or other @)
 	 * @var string
 	 * @access private
 	 */
-	public $next_selector_at = '';
+	public string $next_selector_at = '';
 
 	/**
 	 * Saves the current selector
 	 * @var string
 	 * @access private
 	 */
-	public $selector = '';
+	public string $selector = '';
 	/**
 	 * Saves the current property
 	 * @var string
 	 * @access private
 	 */
-	public $property = '';
+	public string $property = '';
 	/**
 	 * Saves the position of , in selectors
 	 * @var array
 	 * @access private
 	 */
-	public $sel_separate = array();
+	public array $sel_separate = array();
 	/**
 	 * Saves the current value
 	 * @var string
 	 * @access private
 	 */
-	public $value = '';
+	public string $value = '';
 	/**
 	 * Saves the current sub-value
 	 *
@@ -180,64 +180,64 @@ class Parser {
 	 * @var string
 	 * @access private
 	 */
-	public $sub_value = '';
+	public string $sub_value = '';
 	/**
 	 * Array which saves all subvalues for a property.
 	 * @var array
 	 * @see sub_value
 	 * @access private
 	 */
-	public $sub_value_arr = array();
+	public array $sub_value_arr = array();
 	/**
 	 * Saves the stack of characters that opened the current strings
 	 * @var array
 	 * @access private
 	 */
-	public $str_char = array();
-	public $cur_string = array();
+	public array $str_char = array();
+	public array $cur_string = array();
 	/**
 	 * Status from which the parser switched to ic or instr
 	 * @var array
 	 * @access private
 	 */
-	public $from = array();
+	public array $from = array();
 
 	/**
 	 * =true if in invalid at-rule
 	 * @var bool
 	 * @access private
 	 */
-	public $invalid_at = false;
+	public bool $invalid_at = false;
 	/**
 	 * =true if something has been added to the current selector
 	 * @var bool
 	 * @access private
 	 */
-	public $added = false;
+	public bool $added = false;
 	/**
 	 * Array which saves the message log
 	 * @var array
 	 * @access private
 	 */
-	public $log = array();
+	public array $log = array();
 	/**
 	 * Saves the line number
 	 * @var integer
 	 * @access private
 	 */
-	public $line = 1;
+	public int $line = 1;
 	/**
 	 * Marks if we need to leave quotes for a string
 	 * @var array
 	 * @access private
 	 */
-	public $quoted_string = array();
+	public array $quoted_string = array();
 
 	/**
 	 * List of tokens
 	 * @var string
 	 */
-	public $tokens_list = "";
+	public string $tokens_list = "";
 
 	/**
 	 * Various CSS Data for CSSTidy
@@ -245,9 +245,9 @@ class Parser {
 	 * 
 	 * @todo array{csstidy:array<string,mixed>}
 	 */
-	public $data;
+	public array $data = array();
 
-	public $template;
+	public array $template = array();
 
 	/**
 	 * Loads standard template and sets default settings

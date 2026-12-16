@@ -52,7 +52,7 @@ class Printer {
 
 	/**
 	 * csstidy object
-	 * @var object
+	 * @var Parser
 	 */
 	public $parser;
 
@@ -61,26 +61,26 @@ class Printer {
 	 * @var string
 	 * @access private
 	 */
-	public $input_css = '';
+	public string $input_css = '';
 	/**
 	 * Saves the formatted CSS string
 	 * @var string
 	 * @access public
 	 */
-	public $output_css = '';
+	public string $output_css = '';
 	/**
 	 * Saves the formatted CSS string (plain text)
 	 * @var string
 	 * @access public
 	 */
-	public $output_css_plain = '';
+	public string $output_css_plain = '';
 
-	public $css;
-	public $template;
-	public $tokens;
-	public $charset;
-	public $import;
-	public $namespace;
+	public array $css = array();
+	public array $template = array();
+	public array $tokens = array();
+	public string $charset = '';
+	public array $import = array();
+	public string $namespace = '';
 
 	/**
 	 * Constructor
