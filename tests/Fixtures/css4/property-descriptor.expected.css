@@ -1,0 +1,4 @@
+.a {
+--my-var:20px;
+width:var(--my-var)
+}
