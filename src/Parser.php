@@ -106,7 +106,12 @@ class Parser {
 	 * @var string
 	 * @access private
 	 */
-	public $version = '2.2.1';
+	public $version = self::VERSION;
+
+	/**
+	 * The library version
+	 */
+	const VERSION = '3.0.0';
 	/**
 	 * Stores the settings
 	 * @var array
