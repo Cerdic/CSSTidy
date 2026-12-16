@@ -81,6 +81,7 @@ class Printer {
 	public string $charset = '';
 	public array $import = [];
 	public string $namespace = '';
+	public array $statements = [];
 
 	/**
 	 * Constructor
@@ -96,6 +97,7 @@ class Printer {
 		$this->charset = & $css->charset;
 		$this->import = & $css->import;
 		$this->namespace = & $css->namespace;
+		$this->statements = & $css->statements;
 	}
 
 	/**
@@ -186,6 +188,13 @@ class Printer {
 				$this->parser->log('Optimised @namespace : Removed "url("', 'Information');
 			}
 			$output .= $template[0] . '@namespace ' . $template[5] . $this->namespace . $template[6] . $template[13];
+		}
+
+		if (!empty($this->statements)) {
+			// unknown at-rules kept as-is (e.g. "@layer a, b;"), emitted before the rules
+			for ($i = 0, $size = count($this->statements); $i < $size; $i++) {
+				$output .= $template[0] . $this->_htmlsp($this->statements[$i], $plain) . $template[6] . $template[13];
+			}
 		}
 
 		$in_at_out = [];

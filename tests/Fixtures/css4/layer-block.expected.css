@@ -1,3 +1,15 @@
+@layer reset {
+html {
+margin:0
+}
+}
+
+@layer utils {
+.a {
+color:red
+}
+
 .b {
 color:red
+}
 }

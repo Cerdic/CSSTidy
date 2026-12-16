@@ -1,4 +1,5 @@
-@layer reset,base,utils
+@layer reset, base, utils;
+
 .a {
 color:red
 }
