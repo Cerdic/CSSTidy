@@ -831,9 +831,11 @@ final class Data {
 		$data['csstidy']['all_properties']['transition-behavior'] = 'CSS4.0';
 		$data['csstidy']['all_properties']['interactivity'] = 'CSS4.0';
 		$data['csstidy']['all_properties']['field-sizing'] = 'CSS4.0';
-		// longhands used by the CSS4 two-value shorthands (issue #97 phase 3):
+		// longhands of the CSS4 two-value shorthands (issue #97 phase 3):
 		// they must be known too, else discard_invalid_properties would eat
-		// them before merge_2value_shorthands() can re-merge them
+		// them before merge_2value_shorthands() can re-merge them.
+		// (the old CSS3-era table missed the whole align/justify family;
+		//  row-gap/column-gap already exist above)
 		$data['csstidy']['all_properties']['align-content'] = 'CSS4.0';
 		$data['csstidy']['all_properties']['align-items'] = 'CSS4.0';
 		$data['csstidy']['all_properties']['align-self'] = 'CSS4.0';
