@@ -14,9 +14,11 @@
     <version number="2.2.2">
         <api>
             <source dsn=".">
-                <path>class.csstidy_optimise.php</path>
-                <path>class.csstidy_print.php</path>
-                <path>class.csstidy.php</path>
+                <path>src/Parser.php</path>
+                <path>src/Optimiser.php</path>
+                <path>src/Printer.php</path>
+                <path>src/Token.php</path>
+                <path>src/Data.php</path>
             </source>
         </api>
     </version>
