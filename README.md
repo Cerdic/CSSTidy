@@ -53,6 +53,23 @@ legacy `class.csstidy.php` / `class.csstidy_print.php` /
   `PROPERTY`, `VALUE`, `COMMENT`, `IMPORTANT_COMMENT`, `DEFAULT_AT`
   (see `Cerdic\CssTidy\Token`)
 
+## Requirements
+
+| PHP | status |
+|---|---|
+| < 7.4 | not supported since v3.0.0 (use csstidy/css-tidy v2.x) |
+| 7.4 | minimum version, CI-tested |
+| 8.0 - 8.4 | CI-tested, zero PHP deprecation notices |
+| 8.5 | CI-tested, zero PHP deprecation notices |
+| 8.6 | CI-tested; reviewed against the PHP 8.6 upgrade notes |
+
+Notes:
+* PHP 8.6 adds `\f` (form feed) to the characters trimmed by `trim()`:
+  this is an improvement here, as \f is CSS whitespace.
+* Nothing in the library uses the 8.5/8.6 deprecated features
+  (non-canonical casts, `define()` with a 3rd argument,
+  `spl_object_hash()`, `strcoll()`, `__sleep()`/`__wakeup()`, ...).
+
 ## Changelog
 
 * v3.0.0 :
