@@ -102,6 +102,12 @@ class Parser {
 	 */
 	public string $namespace = '';
 	/**
+	 * Saves the unknown at-rule statements kept as-is (e.g. "@layer a, b;")
+	 * @var array
+	 * @access public
+	 */
+	public array $statements = [];
+	/**
 	 * Contains the version of csstidy
 	 * @var string
 	 * @access private
@@ -529,6 +535,7 @@ class Parser {
 		$quoted_string_properties = & $this->data['csstidy']['quoted_string_properties'];
 
 		$this->css = [];
+		$this->statements = [];
 		$this->print->input_css = $string;
 		$string = str_replace("\r\n", "\n", $string) . ' ';
 		$cur_comment = '';
@@ -584,29 +591,59 @@ class Parser {
 							$this->invalid_at = true;
 							foreach ($at_rules as $name => $type) {
 								if (!strcasecmp(substr($string, $i + 1, strlen($name)), $name)) {
-									($type === 'at') ? $cur_at = '@' . $name : $this->selector = '@' . $name;
-									if ($type === 'atis') {
-										$this->next_selector_at = ($this->next_selector_at?$this->next_selector_at:($this->at?$this->at:DEFAULT_AT));
-										$this->at = $this->css_new_media_section($this->at, ' ', true);
-										$type = 'is';
+									// the rule name must not be a mere prefix of a longer word,
+									// e.g. @mediafoo is not @media, @supports-color is not @supports
+									$next_char = $string[$i + 1 + strlen($name)] ?? '';
+									if (!(ctype_alnum($next_char) || $next_char === '-' || $next_char === '_')) {
+										($type === 'at') ? $cur_at = '@' . $name : $this->selector = '@' . $name;
+										if ($type === 'atis') {
+											$this->next_selector_at = ($this->next_selector_at?$this->next_selector_at:($this->at?$this->at:DEFAULT_AT));
+											$this->at = $this->css_new_media_section($this->at, ' ', true);
+											$type = 'is';
+										}
+										$this->status = $type;
+										$i += strlen($name);
+										$this->invalid_at = false;
+										break;
 									}
-									$this->status = $type;
-									$i += strlen($name);
-									$this->invalid_at = false;
-									break;
 								}
 							}
 
 							if ($this->invalid_at) {
-								$this->selector = '@';
 								$invalid_at_name = '';
 								for ($j = $i + 1; $j < $size; ++$j) {
-									if (!ctype_alpha($string[$j])) {
+									if (!(ctype_alnum($string[$j]) || $string[$j] === '-' || $string[$j] === '_')) {
 										break;
 									}
 									$invalid_at_name .= $string[$j];
 								}
-								$this->log('Invalid @-rule: ' . $invalid_at_name . ' (removed)', 'Warning');
+								// CSS4 (and future) friendliness: unknown at-rules are
+								// kept rather than dropped — as a container block when a
+								// '{' is reached first ("@unknown params { rules }"), as a
+								// plain statement when a ';' is reached first
+								// ("@unknown params;"), and only removed (legacy behavior)
+								// when neither applies.
+								$k = $j;
+								while ($k < $size && $string[$k] !== '{' && $string[$k] !== ';' && $string[$k] !== '}') {
+									$k++;
+								}
+								$after = $k < $size ? $string[$k] : '';
+								if ($after === '{') {
+									$cur_at = '@' . $invalid_at_name;
+									$this->status = 'at';
+									$this->invalid_at = false;
+									$i = $j - 1;
+									$this->log('Unknown @-rule: ' . $invalid_at_name . ' (kept as-is)', 'Warning');
+								} elseif ($after === ';') {
+									$this->selector = '@' . $invalid_at_name;
+									$this->status = 'iv';
+									$this->invalid_at = false;
+									$i = $j - 1;
+									$this->log('Unknown @-rule: ' . $invalid_at_name . ' (kept as-is)', 'Warning');
+								} else {
+									$this->selector = '@';
+									$this->log('Invalid @-rule: ' . $invalid_at_name . ' (removed)', 'Warning');
+								}
 							}
 						} elseif (($string[$i] === '"' || $string[$i] === "'")) {
 							$this->cur_string[] = $string[$i];
@@ -714,7 +751,9 @@ class Parser {
 						} elseif ($string[$i] === '\\') {
 							$this->sub_value .= $this->_unicode($string, $i);
 						} elseif ($string[$i] === ';' || $pn) {
-							if ($this->selector[0] === '@' && isset($at_rules[substr($this->selector, 1)]) && $at_rules[substr($this->selector, 1)] === 'iv') {
+							// NB: the selector may carry a trailing space (e.g. "@font-face ")
+							$at_name = trim(substr($this->selector, 1));
+							if ($this->selector[0] === '@' && (!isset($at_rules[$at_name]) || $at_rules[$at_name] === 'iv')) {
 								/* Add quotes to charset, import, namespace */
 								$this->sub_value_arr[] = trim($this->sub_value);
 
@@ -726,6 +765,13 @@ class Parser {
 									case '@namespace': $this->namespace = implode(' ', $this->sub_value_arr);
 										break;
 									case '@import': $this->import[] = implode(' ', $this->sub_value_arr);
+										break;
+									default:
+										// kept unknown @-statement: emitted as-is before the rules
+										$statement = trim($this->selector . ' ' . implode(' ', $this->sub_value_arr));
+										if ($statement !== $this->selector) {
+											$this->statements[] = $statement;
+										}
 										break;
 								}
 

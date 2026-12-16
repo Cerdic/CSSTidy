@@ -1,5 +1,11 @@
+@weird-thing a b {
+.x {
+color:red
+}
+
 @media print {
 .y {
 color:blue
+}
 }
 }

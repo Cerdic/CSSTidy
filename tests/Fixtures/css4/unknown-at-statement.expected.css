@@ -1,3 +1,5 @@
-@future-directive param .a {
+@future-directive param;
+
+.a {
 color:red
 }
