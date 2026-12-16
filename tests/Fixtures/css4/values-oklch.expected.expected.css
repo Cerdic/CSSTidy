@@ -1,0 +1,5 @@
+.a {
+color:oklch(70% .12 200);
+background:lab(50% 30 50 / .5);
+border-color:color-mix(in srgb,red 50%,#fff)
+}
