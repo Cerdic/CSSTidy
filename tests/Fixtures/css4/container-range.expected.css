@@ -1,4 +1,4 @@
-@container card (width 30em) and (height 60em) {
+@container card (width >= 30em) and (height > 60em) {
 .c {
 color:red
 }

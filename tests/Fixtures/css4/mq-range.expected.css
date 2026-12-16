@@ -1,16 +1,16 @@
-@media (width 600px) {
+@media (width >= 600px) {
 .a {
 color:red
 }
 }
 
-@media (40rem width 65rem) {
+@media (40rem <= width < 65rem) {
 .b {
 margin:0
 }
 }
 
-@media (600px width) {
+@media (600px <= width) {
 .c {
 color:blue
 }

@@ -556,8 +556,12 @@ class Parser {
 						} elseif ($string[$i] === '\\') {
 							$cur_at .= $this->_unicode($string, $i);
 						}
-						// fix for complicated media, i.e @media screen and (-webkit-min-device-pixel-ratio:1.5)
-						elseif (in_array($string[$i], ['(', ')', ':', '.', '/'])) {
+						// keep any other token char in the at-rule prelude,
+						// e.g. complicated media with ratios and CSS4 range
+						// syntax: @media screen and (-webkit-min-device-pixel-ratio:1.5),
+						// @media (width >= 600px), @container (40rem <= width < 65rem)
+						// (but '}' and ';' remain structural, not content)
+						elseif ($string[$i] !== '}' && $string[$i] !== ';') {
 							$cur_at .= $string[$i];
 						}
 					} else {
