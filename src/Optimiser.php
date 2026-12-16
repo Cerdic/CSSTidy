@@ -49,7 +49,7 @@ class Optimiser {
 	 * @var Parser
 	 */
 	public $parser;
-	public array $css = array();
+	public array $css = [];
 	public string $sub_value = '';
 	public string $at = '';
 	public string $selector = '';
@@ -441,7 +441,7 @@ class Optimiser {
 		if ($this->property === 'font') {
 			$temp = explode('/', $subvalue);
 		} else {
-			$temp = array($subvalue);
+			$temp = [$subvalue];
 		}
 
 		for ($l = 0; $l < count($temp); $l++) {
@@ -484,7 +484,7 @@ class Optimiser {
 		}
 
 		$units = & $this->parser->data['csstidy']['units'];
-		$return = array(0, '');
+		$return = [0, ''];
 
 		$return[0] = floatval($string);
 		if (abs($return[0]) > 0 && abs($return[0]) < 1) {
@@ -531,7 +531,7 @@ class Optimiser {
 			$newsel = '';
 
 			// Check if properties also exist in another selector
-			$keys = array();
+			$keys = [];
 			// PHP bug (?) without $css = $array; here
 			foreach ($css as $selector => $vali) {
 				if ($selector == $key) {
@@ -564,7 +564,7 @@ class Optimiser {
 	 * @version 1.4
 	 */
 	public function discard_invalid_selectors(&$array) {
-		$invalid = array('+' => true, '~' => true, ',' => true, '>' => true);
+		$invalid = ['+' => true, '~' => true, ',' => true, '>' => true];
 		foreach ($array as $selector => $decls) {
 			$ok = true;
 			$selectors = array_map('trim', explode(',', $selector));
@@ -608,7 +608,7 @@ class Optimiser {
 		$values = explode(' ', $value);
 
 
-		$return = array();
+		$return = [];
 		if (count($values) == 4) {
 			for ($i = 0; $i < 4; $i++) {
 				$return[$shorthands[$property][$i]] = $values[$i] . $important;
@@ -654,7 +654,7 @@ class Optimiser {
 			if (count($values) == 2) {
 				$r[0] = $this->dissolve_4value_shorthands($property, trim($values[0]), $shorthands);
 				$r[1] = $this->dissolve_4value_shorthands($property, trim($values[1]), $shorthands);
-				$return = array();
+				$return = [];
 				foreach ($r[0] as $p=>$v) {
 					$return[$p] = $v;
 					if ($r[1][$p] !== $v) {
@@ -681,9 +681,9 @@ class Optimiser {
 		$status = 'st';
 		$to = '';
 
-		$output = array(
+		$output = [
 			0 => '',
-		);
+		];
 		$num = 0;
 		for ($i = 0, $len = strlen($string); $i < $len; $i++) {
 			switch ($status) {
@@ -763,13 +763,13 @@ class Optimiser {
 			if (isset($array[$value[0]]) && isset($array[$value[1]])
 							&& isset($array[$value[2]]) && isset($array[$value[3]]) && $value !== 0) {
 				$return[$key] = '';
-				$a = array();
+				$a = [];
 				for ($i = 0; $i < 4; $i++) {
 					$v = $this->explode_ws(' ', trim($array[$value[$i]]));
 					$a[0][$value[$i]] = reset($v);
 					$a[1][$value[$i]] = end($v);
 				}
-				$r = array();
+				$r = [];
 				$r[0] = $this->merge_4value_shorthands($a[0], $shorthands);
 				$r[1] = $this->merge_4value_shorthands($a[1], $shorthands);
 
@@ -797,16 +797,16 @@ class Optimiser {
 	public function dissolve_short_bg($str_value) {
 		// don't try to explose background gradient !
 		if (stripos($str_value, 'gradient(')!== false)
-			return array('background'=>$str_value);
+			return ['background'=>$str_value];
 
 		$background_prop_default = & $this->parser->data['csstidy']['background_prop_default'];
-		$repeat = array('repeat', 'repeat-x', 'repeat-y', 'no-repeat', 'space');
-		$attachment = array('scroll', 'fixed', 'local');
-		$clip = array('border', 'padding');
-		$origin = array('border', 'padding', 'content');
-		$pos = array('top', 'center', 'bottom', 'left', 'right');
+		$repeat = ['repeat', 'repeat-x', 'repeat-y', 'no-repeat', 'space'];
+		$attachment = ['scroll', 'fixed', 'local'];
+		$clip = ['border', 'padding'];
+		$origin = ['border', 'padding', 'content'];
+		$pos = ['top', 'center', 'bottom', 'left', 'right'];
 		$important = '';
-		$return = array('background-image' => null, 'background-size' => null, 'background-repeat' => null, 'background-position' => null, 'background-attachment' => null, 'background-clip' => null, 'background-origin' => null, 'background-color' => null);
+		$return = ['background-image' => null, 'background-size' => null, 'background-repeat' => null, 'background-position' => null, 'background-attachment' => null, 'background-clip' => null, 'background-origin' => null, 'background-color' => null];
 
 		if ($this->parser->is_important($str_value)) {
 			$important = ' !important';
@@ -953,11 +953,11 @@ class Optimiser {
 	 */
 	public function dissolve_short_font($str_value) {
 		$font_prop_default = & $this->parser->data['csstidy']['font_prop_default'];
-		$font_weight = array('normal', 'bold', 'bolder', 'lighter', 100, 200, 300, 400, 500, 600, 700, 800, 900);
-		$font_variant = array('normal', 'small-caps');
-		$font_style = array('normal', 'italic', 'oblique');
+		$font_weight = ['normal', 'bold', 'bolder', 'lighter', 100, 200, 300, 400, 500, 600, 700, 800, 900];
+		$font_variant = ['normal', 'small-caps'];
+		$font_style = ['normal', 'italic', 'oblique'];
 		$important = '';
-		$return = array('font-style' => null, 'font-variant' => null, 'font-weight' => null, 'font-size' => null, 'line-height' => null, 'font-family' => null);
+		$return = ['font-style' => null, 'font-variant' => null, 'font-weight' => null, 'font-size' => null, 'line-height' => null, 'font-family' => null];
 
 		if ($this->parser->is_important($str_value)) {
 			$important = '!important';
@@ -1048,7 +1048,7 @@ class Optimiser {
 			// @phpstan-ignore-next-line
 			if (isset($input_css['font-family'])) {
 				$families = explode(',', $input_css['font-family']);
-				$result_families = array();
+				$result_families = [];
 				foreach ($families as $family) {
 					$family = trim($family);
 					$len = strlen($family);
@@ -1110,7 +1110,7 @@ class Optimiser {
 	 * @return array
 	 */
 	public function reverse_left_and_right($array) {
-		$return = array();
+		$return = [];
 
 		// change left <-> right in properties name and values
 		foreach ($array as $propertie => $value) {
@@ -1120,12 +1120,12 @@ class Optimiser {
 			}
 
 			// simple replacement for properties
-			$propertie = str_ireplace(array('left', 'right' ,"\x1"), array("\x1", 'left', 'right') , $propertie);
+			$propertie = str_ireplace(['left', 'right' ,"\x1"], ["\x1", 'left', 'right'] , $propertie);
 			// be careful for values, not modifying protected or quoted valued
-			foreach (array('left' => "\x1", 'right' => 'left', "\x1" => 'right') as $v => $r) {
+			foreach (['left' => "\x1", 'right' => 'left', "\x1" => 'right'] as $v => $r) {
 				if (strpos($value, $v) !== false) {
 					// attraper les left et right separes du reste (pas au milieu d'un mot)
-					if (in_array($v, array('left', 'right') )) {
+					if (in_array($v, ['left', 'right'] )) {
 						$value = preg_replace(",\\b$v\\b,", "\x0" , $value);
 					}
 					else {
@@ -1177,12 +1177,12 @@ class Optimiser {
 			$v = $this->dissolve_4value_radius_shorthands($property, $value);
 			if ($v[$shorthands[$property][0]] !== $v[$shorthands[$property][1]]
 			  or $v[$shorthands[$property][2]] !== $v[$shorthands[$property][3]]) {
-				$r = array(
+				$r = [
 					$shorthands[$property][0] => $v[$shorthands[$property][1]],
 					$shorthands[$property][1] => $v[$shorthands[$property][0]],
 					$shorthands[$property][2] => $v[$shorthands[$property][3]],
 					$shorthands[$property][3] => $v[$shorthands[$property][2]],
-				);
+				];
 				$v = $this->merge_4value_radius_shorthands($r);
 				if (isset($v[$property])) {
 					return $v[$property];
@@ -1323,7 +1323,7 @@ class Optimiser {
 			$values = array_filter($values, fn ($v) => strlen($v));
 			$values = array_values($values);
 			if (count($values) == 1) {
-				if (in_array($value, array('center', 'top', 'bottom', 'inherit', 'initial', 'unset'))) {
+				if (in_array($value, ['center', 'top', 'bottom', 'inherit', 'initial', 'unset'])) {
 					return $value;
 				}
 				return "left $value";

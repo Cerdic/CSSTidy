@@ -1,12 +1,12 @@
 <?php
 
-return array (
+return [
   'a' => 
-  array (
+  [
     'font-weight' => '700',
-  ),
+  ],
   'b' => 
-  array (
+  [
     'font-weight' => '400',
-  ),
-);
+  ],
+];

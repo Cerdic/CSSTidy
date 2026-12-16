@@ -1,6 +1,6 @@
-<?php return array (
+<?php return [
   'a' => 
-  array (
+  [
 	'background' => '1px',
 	'background-color' => '#1',
 	'background-image' => '1',
@@ -116,5 +116,5 @@
 	'richness' => '1',
 	'speak-punctuation' => '1',
 	'speak-numeral' => '1',
-  ),
-);
+  ],
+];

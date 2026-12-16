@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
   'a:link' => 
-  array (
+  [
     'display' => 'inherit',
-  ),
-);
+  ],
+];

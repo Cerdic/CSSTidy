@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
   '#content' => 
-  array (
+  [
     'zoom' => '1',
-  ),
-);
+  ],
+];

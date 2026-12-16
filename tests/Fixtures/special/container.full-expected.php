@@ -1,9 +1,9 @@
 <?php
 
-return array (
-	'@container myContainer (width 500px) ' => array(
-		'.child' => array(
+return [
+	'@container myContainer (width 500px) ' => [
+		'.child' => [
 			'width' => '50%',
-		)
-	)
-);
+		]
+	]
+];

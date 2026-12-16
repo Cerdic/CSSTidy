@@ -1,9 +1,9 @@
 <?php
 
-return array (
+return [
   'a' => 
-  array (
+  [
     'cursor' => 'pointer',
     'cursor ' => 'hand',
-  ),
-);
+  ],
+];

@@ -1,12 +1,12 @@
 <?php
 
-return array (
+return [
   'a' =>
-  array (
+  [
     'border-style' => 'none solid dotted dashed',
-  ),
+  ],
   'b' =>
-  array (
+  [
     'border-style' => 'none solid dotted dashed',
-  ),
-);
+  ],
+];

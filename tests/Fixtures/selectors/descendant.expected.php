@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
   'table tr' => 
-  array (
+  [
     'display' => 'inherit',
-  ),
-);
+  ],
+];

@@ -75,11 +75,11 @@ class Printer {
 	 */
 	public string $output_css_plain = '';
 
-	public array $css = array();
-	public array $template = array();
-	public array $tokens = array();
+	public array $css = [];
+	public array $template = [];
+	public array $tokens = [];
 	public string $charset = '';
-	public array $import = array();
+	public array $import = [];
 	public string $namespace = '';
 
 	/**
@@ -156,7 +156,7 @@ class Printer {
 		}
 
 		if ($this->parser->get_cfg('timestamp')) {
-			array_unshift($this->tokens, array(Token::COMMENT, ' CSSTidy ' . $this->parser->version . ': ' . date('r') . ' '));
+			array_unshift($this->tokens, [Token::COMMENT, ' CSSTidy ' . $this->parser->version . ': ' . date('r') . ' ']);
 		}
 
 		if (!empty($this->charset)) {
@@ -306,7 +306,7 @@ class Printer {
 	 * @version 1.0
 	 */
 	public function _convert_raw_css($default_media='') {
-		$this->tokens = array();
+		$this->tokens = [];
 		$sort_selectors = $this->parser->get_cfg('sort_selectors');
 		$sort_properties = $this->parser->get_cfg('sort_properties');
 
@@ -336,15 +336,15 @@ class Printer {
 					ksort($vali);
 				$this->parser->_add_token(Token::SEL_START, $selector, true);
 
-				$invalid = array(
-					'*' => array(), // IE7 hacks first
-					'_' => array(), // IE6 hacks
-					'/' => array(), // IE6 hacks
-					'-' => array()  // IE6 hacks
-				);
+				$invalid = [
+					'*' => [], // IE7 hacks first
+					'_' => [], // IE6 hacks
+					'/' => [], // IE6 hacks
+					'-' => []  // IE6 hacks
+				];
 				foreach ($vali as $property => $valj) {
 					if (strncmp($property,"//",2)!==0) {
-						$matches = array();
+						$matches = [];
 						if ($sort_properties && preg_match('/^(\*|_|\/|-)(?!(ms|moz|o\b|xv|atsc|wap|khtml|webkit|ah|hp|ro|rim|tc)-)/', $property, $matches)) {
 							$invalid[$matches[1]][$property] = $valj;
 						} else {

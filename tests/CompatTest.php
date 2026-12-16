@@ -63,7 +63,7 @@ class CompatTest extends TestCase {
 	}
 
 	public function testLegacyDataIncPopulatesGlobalData() {
-		$data = array();
+		$data = [];
 		include dirname(__DIR__) . '/data.inc.php';
 
 		$this->assertArrayHasKey('csstidy', $data);

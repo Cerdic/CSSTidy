@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
   'a[foo="warning"]' => 
-  array (
+  [
     'display' => 'inherit',
-  ),
-);
+  ],
+];

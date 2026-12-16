@@ -1,10 +1,10 @@
 <?php
 
-return array (
-	' '=> array(
+return [
+	' '=> [
 		'@font-face' =>
-		array (
+		[
 			'src' => 'url(fonts/share.ttf) format("truetype")',
-		),
-  ),
-);
+		],
+  ],
+];

@@ -1,9 +1,9 @@
 <?php
 
-return array (
+return [
   'a' => 
-  array (
+  [
 	'font-size' => '0',
 	'line-height' => '0',
-  ),
-);
+  ],
+];

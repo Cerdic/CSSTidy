@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
   'a' => 
-  array (
+  [
 	'transition' => 'color .4s ease 0s',
-  ),
-);
+  ],
+];
