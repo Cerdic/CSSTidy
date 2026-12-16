@@ -125,7 +125,16 @@ final class Data {
 													'border-top-width', 'border-right-width', 'border-left-width', 'border-bottom-width', 'bottom', 'border-spacing', 'column-gap', 'column-width',
 													'font-size', 'height', 'left', 'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'max-height',
 													'max-width', 'min-height', 'min-width', 'outline', 'outline-width', 'padding', 'padding-top', 'padding-right',
-													'padding-bottom', 'padding-left', 'perspective', 'right', 'top', 'text-indent', 'letter-spacing', 'word-spacing', 'width'];
+													'padding-bottom', 'padding-left', 'perspective', 'right', 'top', 'text-indent', 'letter-spacing', 'word-spacing', 'width',
+													// CSS4 (issue #97): logical & gap properties take lengths too
+													'block-size', 'inline-size', 'min-block-size', 'min-inline-size', 'max-block-size', 'max-inline-size',
+													'gap', 'row-gap',
+													'inset', 'inset-block', 'inset-block-start', 'inset-block-end', 'inset-inline', 'inset-inline-start', 'inset-inline-end',
+													'margin-block', 'margin-block-start', 'margin-block-end', 'margin-inline', 'margin-inline-start', 'margin-inline-end',
+													'padding-block', 'padding-block-start', 'padding-block-end', 'padding-inline', 'padding-inline-start', 'padding-inline-end',
+													'border-block', 'border-block-start', 'border-block-end', 'border-block-width', 'border-inline', 'border-inline-start', 'border-inline-end', 'border-inline-width',
+													'scroll-margin', 'scroll-padding',
+													'contain-intrinsic-size', 'contain-intrinsic-width', 'contain-intrinsic-height'];
 
 		/**
 		 * Properties that allow <color> as value
@@ -145,6 +154,10 @@ final class Data {
 		$data['csstidy']['color_values'][] = 'color';
 		$data['csstidy']['color_values'][] = 'outline-color';
 		$data['csstidy']['color_values'][] = 'column-rule-color';
+		// CSS4 (issue #97)
+		$data['csstidy']['color_values'][] = 'accent-color';
+		$data['csstidy']['color_values'][] = 'caret-color';
+		$data['csstidy']['color_values'][] = 'scrollbar-color';
 
 		/**
 		 * Default values for the background properties
@@ -634,6 +647,145 @@ final class Data {
 		$data['csstidy']['all_properties']['word-wrap'] = 'CSS3.0';
 		$data['csstidy']['all_properties']['z-index'] = 'CSS2.0,CSS2.1,CSS3.0';
 		$data['csstidy']['all_properties']['--custom'] = 'CSS3.0';
+
+		/**
+		 * CSS4 properties (curated: features actually shipped by browsers
+		 * and defined by the css-* Level 4 specs, see issue #97).
+		 * Tagged CSS4.0, so they only count as valid when css_level is CSS4.0;
+		 * at lower levels they are simply "unknown" (kept unless
+		 * discard_invalid_properties is on, but no shorthands applied).
+		 * @see Cerdic\CssTidy\Parser::property_is_valid()
+		 */
+		// css-layout-3/4: grid, subgrid, logical sizing
+		$data['csstidy']['all_properties']['grid'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-area'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-auto-columns'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-auto-flow'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-auto-rows'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-column'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-column-end'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-column-start'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-row'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-row-end'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-row-start'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-template'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-template-areas'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-template-columns'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['grid-template-rows'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['gap'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['row-gap'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['aspect-ratio'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['place-content'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['place-items'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['place-self'] = 'CSS4.0';
+		// css-logical: logical sizing, insets, margins, padding, borders
+		$data['csstidy']['all_properties']['block-size'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['inline-size'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['min-block-size'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['min-inline-size'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['max-block-size'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['max-inline-size'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['inset'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['inset-block'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['inset-block-start'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['inset-block-end'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['inset-inline'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['inset-inline-start'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['inset-inline-end'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['margin-block'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['margin-block-start'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['margin-block-end'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['margin-inline'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['margin-inline-start'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['margin-inline-end'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['padding-block'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['padding-block-start'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['padding-block-end'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['padding-inline'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['padding-inline-start'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['padding-inline-end'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block-start'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block-end'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block-width'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block-style'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-block-color'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline-start'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline-end'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline-width'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline-style'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['border-inline-color'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['scroll-margin'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['scroll-padding'] = 'CSS4.0';
+		// css-overscroll / scroll-snap
+		$data['csstidy']['all_properties']['overscroll-behavior'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['overscroll-behavior-x'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['overscroll-behavior-y'] = 'CSS4.0';
+		// css-transforms-2: independent transform properties
+		$data['csstidy']['all_properties']['rotate'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['scale'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['translate'] = 'CSS4.0';
+		// css-contain-2 / content-visibility
+		$data['csstidy']['all_properties']['contain-intrinsic-size'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['contain-intrinsic-width'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['contain-intrinsic-height'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['content-visibility'] = 'CSS4.0';
+		// css-masking-1 (modern mask, mask shorthand already existed as a value)
+		$data['csstidy']['all_properties']['mask'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['mask-image'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['mask-position'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['mask-size'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['mask-repeat'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['mask-origin'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['mask-clip'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['mask-composite'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['mask-mode'] = 'CSS4.0';
+		// css-filter-2
+		$data['csstidy']['all_properties']['backdrop-filter'] = 'CSS4.0';
+		// css-ui-4
+		$data['csstidy']['all_properties']['accent-color'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['caret-color'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['color-scheme'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['caret'] = 'CSS4.0';
+		// css-scrollbars / gutter
+		$data['csstidy']['all_properties']['scrollbar-gutter'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['scrollbar-width'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['scrollbar-color'] = 'CSS4.0';
+		// css-color-5 / text / writing modes
+		// (text-wrap, text-decoration-line/style, text-emphasis,
+		//  text-underline-position already tagged CSS3.0 above — under the
+		//  living-standard rule they stay valid at CSS4.0 with no re-tag)
+		$data['csstidy']['all_properties']['color-adjust'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['print-color-adjust'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['text-orientation'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['text-wrap-style'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['text-wrap-mode'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['text-decoration-thickness'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['text-decoration-skip-ink'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['text-underline-offset'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['writing-mode'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['user-select'] = 'CSS4.0';
+		// fonts
+		$data['csstidy']['all_properties']['font-optical-sizing'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['font-palette'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['font-variation-settings'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['font-variant-emoji'] = 'CSS4.0';
+		// @position-try descriptors (also used as position-try-fallbacks values)
+		$data['csstidy']['all_properties']['position-try-fallbacks'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['position-try-order'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['position-visibility'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['position-anchor'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['position-area'] = 'CSS4.0';
+		// css-anchors (anchor positioning)
+		$data['csstidy']['all_properties']['anchor-name'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['anchor-scope'] = 'CSS4.0';
+		// misc shipped
+		$data['csstidy']['all_properties']['view-transition-name'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['transition-behavior'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['interactivity'] = 'CSS4.0';
+		$data['csstidy']['all_properties']['field-sizing'] = 'CSS4.0';
+
 
 		/**
 		 * An array containing all properties that can accept a quoted string as a value.

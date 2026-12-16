@@ -1,0 +1,11 @@
+.g {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px 20px;
+aspect-ratio:16/9;
+accent-color:orange;
+rotate:45deg;
+inset-block:0 10px;
+margin-inline:auto;
+backdrop-filter:blur(4px)
+}
