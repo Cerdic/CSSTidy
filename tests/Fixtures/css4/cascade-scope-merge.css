@@ -1,0 +1,2 @@
+@scope (.a) to (.b) { .x { color:red } }
+@scope (.c) to (.d) { .x { color:red } }
