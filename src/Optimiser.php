@@ -382,6 +382,11 @@ class Optimiser {
 					$color_parts[$i] = 255;
 				}
 			}
+			// alpha = fully opaque (1, 100%, .9996..): drop it, `#rrggbbff`
+			// is the same color as `#rrggbb` (css-color-4)
+			if (count($color_parts) === 4 && $color_parts[3] === 255) {
+				array_pop($color_parts);
+			}
 			$color = '#';
 			// 3 or 4 parts depending on alpha layer
 			$nb = min(max(count($color_parts), 3),4);
@@ -400,6 +405,12 @@ class Optimiser {
 		// Fix bad color names
 		if (isset($replace_colors[strtolower($color)])) {
 			$color = $replace_colors[strtolower($color)];
+		}
+
+		// #rrggbblcff is just #rrggbb (opaque): drop the alpha channel so the
+		// shortening rules below (and the hex->name ones) can still apply
+		if (strlen($color) == 9 && $color[0] === '#' && preg_match('/ff$/i', $color)) {
+			$color = substr($color, 0, 7);
 		}
 
 		// #aabbcc -> #abc

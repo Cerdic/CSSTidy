@@ -1,0 +1,4 @@
+.a { color:rgb(255 0 0 / 1); background:rgba(255 0 0 / 100%); border-color:rgb(255,0,0,1); outline-color:#ff0000ff; }
+.b { color:rgb(255 0 0 / .5); }
+.c { color:#ff000080; }
+.d { color:rgb(0 0 0 / 0); }
