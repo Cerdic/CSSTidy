@@ -59,6 +59,7 @@ legacy `class.csstidy.php` / `class.csstidy_print.php` /
   * structural refactoring: the code now lives in `src/` under the
     PSR-4 namespace `Cerdic\CssTidy` (`Parser`, `Printer`, `Optimiser`,
     `Token`, `Data`)
+  * PHP 7.4 is now the minimal version; tested up to PHP 8.6
   * the legacy classes/constants remain usable through a compatibility
     layer (deprecated, see above)
   * the web interface (css_optimiser.php) has been removed,

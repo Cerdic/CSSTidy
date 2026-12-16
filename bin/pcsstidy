@@ -31,8 +31,8 @@
 
 error_reporting(E_ALL);
 
-if (version_compare(PHP_VERSION, '7.1')<0){
-	die('Requires PHP 7.1 or above');
+if (version_compare(PHP_VERSION, '7.4')<0){
+	die('Requires PHP 7.4 or above');
 }
 
 /**
