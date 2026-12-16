@@ -74,7 +74,7 @@ Options include:
 --compress_colors            [true|false]
 --compress_font-weight       [true|false]
 --default_media              Set the default media rule to apply to the CSS
---css_level                  [CSS3.0|CSS2.1|CSS2.0|CSS1.0]
+--css_level                  [CSS4.0|CSS3.0|CSS2.1|CSS2.0|CSS1.0]
 --discard_invalid_properties [false|true]
 --discard_invalid_selectors  [false|true]
 --lowercase_s                [false|true]
@@ -177,7 +177,7 @@ $settings = [
 	'case_properties' => ['format' => 'int', 'expected' => [0, 1, 2]],
 	'compress_colors' => ['format' => 'bool'],
 	'compress_font-weight' => ['format' => 'bool'],
-	'css_level' => ['format' => 'str', 'expected' => ['CSS3.0', 'CSS2.1', 'CSS2.0', 'CSS1.0']],
+	'css_level' => ['format' => 'str', 'expected' => ['CSS4.0', 'CSS3.0', 'CSS2.1', 'CSS2.0', 'CSS1.0']],
 	'discard_invalid_properties' => ['format' => 'bool'],
 	'discard_invalid_selectors' => ['format' => 'bool'],
 	'merge_selectors' => ['format' => 'int', 'expected' => [0, 1, 2]],

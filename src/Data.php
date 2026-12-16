@@ -336,6 +336,17 @@ final class Data {
 		$data['csstidy']['radius_shorthands']['-moz-border-radius'] = ['-moz-border-radius-topleft','-moz-border-radius-topright','-moz-border-radius-bottomright','-moz-border-radius-bottomleft'];
 
 		/**
+		 * CSS levels known to csstidy, ordered by rank (living standard:
+		 * a property introduced in an earlier level stays valid in later ones).
+		 * Used by csstidy::property_is_valid() and the @-nesting behaviour.
+		 *
+		 * @global array $data['csstidy']['css_levels']
+		 * @version 3.1
+		 * @see Cerdic\CssTidy\Parser::property_is_valid()
+		 */
+		$data['csstidy']['css_levels'] = ['CSS1.0' => 1, 'CSS2.0' => 2, 'CSS2.1' => 3, 'CSS3.0' => 4, 'CSS4.0' => 5];
+
+		/**
 		 * All CSS Properties. Needed for csstidy::property_is_next()
 		 *
 		 * @global array $data['csstidy']['all_properties']

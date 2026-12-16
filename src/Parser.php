@@ -1135,12 +1135,13 @@ class Parser {
 			return $new_media;
 		}
 
-		// if we already are in a media and CSS level is 3, manage nested medias
+		// if we already are in a media and the level knows nested @-rules
+		// (CSS3+), manage nested medias
 		if ($current_media
 			&& !$at_root
 			// numeric $current_media means Token::DEFAULT_AT or inc
 			&& !is_numeric($current_media)
-			&& strncmp($this->get_cfg('css_level'), 'CSS3', 4) == 0) {
+			&& $this->css_level_rank($this->get_cfg('css_level')) >= $this->css_level_rank('CSS3.0')) {
 
 			$new_media = rtrim($current_media) . "{" . rtrim($new_media);
 		}
@@ -1301,6 +1302,36 @@ class Parser {
 	}
 
 	/**
+	 * Normalises a CSS level string: 'CSS1' -> 'CSS1.0'
+	 * @param string $level
+	 * @return string
+	 * @access public
+	 */
+	public function normalize_css_level($level) {
+		$level = strtoupper(trim($level));
+		if (preg_match('/^CSS(\d+)$/', $level, $m)) {
+			$level = 'CSS' . $m[1] . '.0';
+		}
+		return $level;
+	}
+
+	/**
+	 * Returns the rank of a CSS level string (CSS1.0..CSS4.0), highest known if unknown
+	 * @param string $level
+	 * @return int
+	 * @access public
+	 */
+	public function css_level_rank($level) {
+		$levels = & $this->data['csstidy']['css_levels'];
+		$level = $this->normalize_css_level($level);
+		if (isset($levels[$level])) {
+			return $levels[$level];
+		}
+		// unknown level: treat as the highest known one (be permissive, don't drop)
+		return max($levels);
+	}
+
+	/**
 	 * Checks if a property is valid
 	 * @param string $property
 	 * @return bool
@@ -1315,7 +1346,28 @@ class Parser {
 			$property = trim($property);
 		}
 		$all_properties = & $this->data['csstidy']['all_properties'];
-		return (isset($all_properties[$property]) && strpos($all_properties[$property], strtoupper($this->get_cfg('css_level'))) !== false );
+		if (!isset($all_properties[$property])) {
+			return false;
+		}
+		$levels = & $this->data['csstidy']['css_levels'];
+		$level = $this->normalize_css_level($this->get_cfg('css_level'));
+		$listed = array_map('trim', explode(',', strtoupper($all_properties[$property])));
+		// historical exact match: the property is declared for this very level
+		if (in_array($level, $listed, true)) {
+			return true;
+		}
+		// living standard: a level *newer* than everything the property knows
+		// inherits it (e.g. every CSS3.0 property stays valid in CSS4.0).
+		// Levels in the middle of the ladder keep the strict behavior, so
+		// historically dropped properties stay invalid where they should
+		// (text-shadow: 'CSS2.0,CSS3.0' stays invalid at CSS2.1).
+		$max_listed = 0;
+		foreach ($listed as $l) {
+			if (isset($levels[$l]) && $levels[$l] > $max_listed) {
+				$max_listed = $levels[$l];
+			}
+		}
+		return $this->css_level_rank($level) > $max_listed;
 	}
 
 	/**
