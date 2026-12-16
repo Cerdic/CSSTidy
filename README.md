@@ -2,7 +2,6 @@
 
 CSSTidy is a CSS minifier
 
-* css_optimiser.php is the web-interface
 * class.csstidy.php is the parser
 * bin/pcsstidy is the standalone command line executable
 
