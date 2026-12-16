@@ -1,0 +1,3 @@
+a:has(> img),b:is(.x,.y),c:where(#z) {
+color:red
+}

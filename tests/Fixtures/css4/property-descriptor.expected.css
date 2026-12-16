@@ -1,3 +1,9 @@
+@property --my-var {
+syntax:"<length>";
+inherits:false;
+initial-value:10px
+}
+
 .a {
 --my-var:20px;
 width:var(--my-var)

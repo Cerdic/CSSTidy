@@ -560,6 +560,15 @@ class Parser {
 							$this->_add_token(Token::AT_START, $this->at);
 						} elseif ($string[$i] === ',') {
 							$cur_at = trim($cur_at) . ',';
+						} elseif ($string[$i] === ';') {
+							// statement form of a block-capable at-rule,
+							// typically `@layer a, b;` — kept verbatim
+							$statement = trim($cur_at);
+							if ($statement !== '' && $statement[0] === '@') {
+								$this->statements[] = $statement;
+							}
+							$cur_at = '';
+							$this->status = 'is';
 						} elseif ($string[$i] === '\\') {
 							$cur_at .= $this->_unicode($string, $i);
 						}
@@ -751,9 +760,13 @@ class Parser {
 						} elseif ($string[$i] === '\\') {
 							$this->sub_value .= $this->_unicode($string, $i);
 						} elseif ($string[$i] === ';' || $pn) {
-							// NB: the selector may carry a trailing space (e.g. "@font-face ")
-							$at_name = trim(substr($this->selector, 1));
-							if ($this->selector[0] === '@' && (!isset($at_rules[$at_name]) || $at_rules[$at_name] === 'iv')) {
+							// NB: for a block at-rule like "@property --x { ... }" the selector
+							// carries the prelude ("@property --x"); only a name-only selector
+							// ("@charset", "@weird") can be an at-rule *statement*.
+							$at_name = substr($this->selector, 1);
+							$known_iv = ($at_name !== '' && isset($at_rules[$at_name]) && $at_rules[$at_name] === 'iv');
+							$unknown_statement = ($at_name !== '' && !isset($at_rules[$at_name]) && strpos($at_name, ' ') === false);
+							if ($this->selector[0] === '@' && ($known_iv || $unknown_statement)) {
 								/* Add quotes to charset, import, namespace */
 								$this->sub_value_arr[] = trim($this->sub_value);
 

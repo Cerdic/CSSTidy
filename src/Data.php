@@ -111,7 +111,7 @@ final class Data {
 		 * @global array $data['csstidy']['at_rules']
 		 * @version 1.1
 		 */
-		$data['csstidy']['at_rules'] = ['page' => 'is','font-face' => 'atis','charset' => 'iv', 'import' => 'iv','namespace' => 'iv','media' => 'at', 'supports' => 'at', 'keyframes' => 'at','-moz-keyframes' => 'at','-o-keyframes' => 'at','-webkit-keyframes' => 'at','-ms-keyframes' => 'at','container' => 'at'];
+		$data['csstidy']['at_rules'] = ['page' => 'is','font-face' => 'atis','charset' => 'iv', 'import' => 'iv','namespace' => 'iv','media' => 'at', 'supports' => 'at', 'keyframes' => 'at','-moz-keyframes' => 'at','-o-keyframes' => 'at','-webkit-keyframes' => 'at','-ms-keyframes' => 'at','container' => 'at','layer' => 'at','scope' => 'at','starting-style' => 'at','property' => 'is','position-try' => 'is','font-palette-values' => 'is'];
 
 		 /**
 		 * Properties that need a value with unit
@@ -629,7 +629,7 @@ final class Data {
 		 *
 		 * @global array $data['csstidy']['quoted_string_properties']
 		 */
-		$data['csstidy']['quoted_string_properties'] = ['content', 'font-family', 'quotes'];
+		$data['csstidy']['quoted_string_properties'] = ['content', 'font-family', 'quotes', 'syntax'];
 
 		/**
 		 * An array containing all properties that can be defined multiple times without being overwritten.
