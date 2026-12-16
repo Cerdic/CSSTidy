@@ -1,0 +1,9 @@
+.gap { gap:10px 10px; }
+.pair { row-gap:1px; column-gap:1px; }
+.over { gap:10px; column-gap:20px; }
+.single { column-gap:20px; }
+.multi3 { place-items:center legacy right; }
+.logical { margin-inline:auto auto; margin-block-start:1px; }
+.imp { gap: 10px 10px !important; }
+.inset4 { inset:1px 2px 3px 4px; }
+.overscroll { overscroll-behavior-x:contain; overscroll-behavior-y:contain; }
