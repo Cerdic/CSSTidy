@@ -1,0 +1,4 @@
+.dialog {
+opacity:1;
+@media print { opacity: 0 } @starting-style { opacity: 0 }
+}

@@ -1,0 +1,5 @@
+.card {
+color:RED;
+&:hover { color: blue }
+    .title { font-weight: 700 }
+}

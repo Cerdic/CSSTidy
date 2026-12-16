@@ -78,6 +78,13 @@ final class Token
 	 */
 	const IMPORTANT_COMMENT = 8;
 	/**
+	 * Pseudo-property key holding the raw (un-minified) text of a nested
+	 * CSS rule inside a declaration block (issue #97, phase 4).
+	 * A control byte never collides with real property names and sorts
+	 * after every of them when selector declarations are ksort()ed.
+	 */
+	const RAW = "\xffraw";
+	/**
 	 * Key used for the root (non-@-rule) media section in Parser::$css
 	 */
 	const DEFAULT_AT = 41;

@@ -134,6 +134,7 @@ class Parser {
 	 * - instr = in string (started at " or ' or ( )
 	 * - ic = in comment (ignore everything)
 	 * - at = in @-block
+	 * - raw = in verbatim tail of a rule containing nested rules
 	 *
 	 * @var string
 	 * @access private
@@ -238,6 +239,22 @@ class Parser {
 	 * @access private
 	 */
 	public array $quoted_string = [];
+
+	/**
+	 * Nesting non-corruption guard state (issue #97 phase 4):
+	 * when '{' shows up inside a declaration block, the raw source from
+	 * the start of the offending construct ($rawStart) is buffered
+	 * ($rawTail, $rawDepth, $rawString, $rawComment) until the closing
+	 * brace of the rule and stored verbatim under Token::RAW.
+	 * @var int
+	 * @access private
+	 * @internal
+	 */
+	public int $rawStart = 0;
+	public string $rawTail = '';
+	public int $rawDepth = 0;
+	public string $rawString = '';
+	public bool $rawComment = false;
 
 	/**
 	 * List of tokens
@@ -728,15 +745,27 @@ class Parser {
 						} elseif ($string[$i] === ';') {
 							$this->property = '';
 						} elseif ($string[$i] === '\\') {
+							if ($this->property === '') {
+								$this->rawStart = $i;
+							}
 							$this->property .= $this->_unicode($string, $i);
+						} elseif ($string[$i] === '{' && !$this->get_cfg('preserve_css')) {
+							// CSS nesting (or malformed block): keep the rule verbatim
+							$this->rawBegin($string, $i);
 						}
 						// else this is dumb IE a hack, keep it
 						// including //
 						elseif (($this->property === '' && !ctype_space($string[$i]))
 							|| ($this->property === '/' || $string[$i] === '/')) {
+							if ($this->property === '') {
+								$this->rawStart = $i;
+							}
 							$this->property .= $string[$i];
 						}
 					} elseif (!ctype_space($string[$i])) {
+						if ($this->property === '') {
+							$this->rawStart = $i;
+						}
 						$this->property .= $string[$i];
 					}
 					break;
@@ -795,6 +824,10 @@ class Parser {
 							} else {
 								$this->status = 'ip';
 							}
+						} elseif ($string[$i] === '{' && !$this->get_cfg('preserve_css')) {
+							// CSS nesting (or malformed block): the declaration
+							// being built is in fact a nested rule header
+							$this->rawBegin($string, $i);
 						} elseif ($string[$i] !== '}') {
 							$this->sub_value .= $string[$i];
 						}
@@ -945,6 +978,64 @@ class Parser {
 					}
 					break;
 
+				/* Case raw nested tail (issue #97 phase 4):
+				 * a nested rule was found inside a declaration block; copy
+				 * everything verbatim until the closing brace of the rule,
+				 * then hand control back to 'ip' so '}' closes it normally */
+				case 'raw':
+					$ch = $string[$i];
+					if ($this->rawComment) {
+						$this->rawTail .= $ch;
+						if ($ch === '*' && ($string[$i + 1] ?? '') === '/') {
+							$this->rawTail .= '/';
+							++$i;
+							$this->rawComment = false;
+						}
+					} elseif ($this->rawString !== '') {
+						if ($ch === '\\') {
+							$this->rawTail .= $ch . ($string[$i + 1] ?? '');
+							++$i;
+						} else {
+							$this->rawTail .= $ch;
+							if ($ch === $this->rawString) {
+								$this->rawString = '';
+							}
+						}
+					} elseif ($ch === '\\' && ($string[$i + 1] ?? '') !== '') {
+						$this->rawTail .= $ch . $string[$i + 1];
+						++$i;
+					} elseif ($ch === '/' && ($string[$i + 1] ?? '') === '*') {
+						$this->rawTail .= '/*';
+						++$i;
+						$this->rawComment = true;
+					} elseif ($ch === '"' || $ch === "'") {
+						$this->rawString = $ch;
+						$this->rawTail .= $ch;
+					} elseif ($ch === '{') {
+						++$this->rawDepth;
+						$this->rawTail .= $ch;
+					} elseif ($ch === '}') {
+						if ($this->rawDepth === 0) {
+							// this '}' closes the enclosing rule: flush the raw
+							// tail and let 'ip' process the '}' as usual
+							$tail = trim($this->rawTail);
+							if ($tail !== '') {
+								$this->css[$this->at][$this->selector][Token::RAW] = $tail;
+								$this->added = true;
+							}
+							$this->rawTail = '';
+							$this->status = 'ip';
+							$this->property = '';
+							--$i;
+						} else {
+							--$this->rawDepth;
+							$this->rawTail .= $ch;
+						}
+					} else {
+						$this->rawTail .= $ch;
+					}
+					break;
+
 				/* Case in-comment */
 				case 'ic':
 					if ($string[$i] === '*' && $string[$i + 1] === '/') {
@@ -963,6 +1054,12 @@ class Parser {
 					}
 					break;
 			}
+		}
+
+		// an unclosed block ending at EOF: flush its raw tail
+		if ($this->status === 'raw' && trim($this->rawTail) !== '') {
+			$this->css[$this->at][$this->selector][Token::RAW] = trim($this->rawTail);
+			$this->rawTail = '';
 		}
 
 		$this->optimise->postparse();
@@ -1002,13 +1099,48 @@ class Parser {
 	}
 
 	/**
+	 * Starts the nesting non-corruption guard (issue #97 phase 4):
+	 * a '{' appeared where a declaration was expected, so the current
+	 * rule contains nested rules. Everything from the start of the
+	 * offending construct ($rawStart) is buffered verbatim until the
+	 * closing brace of the rule and stored under Token::RAW.
+	 * Declarations parsed before the nested rule are kept (and stay
+	 * optimized), the rest of the block is preserved un-minified.
+	 *
+	 * @param string $string the CSS being parsed
+	 * @param int $i position of the offending '{'
+	 * @access private
+	 */
+	public function rawBegin($string, $i) {
+		if ($this->status === 'iv') {
+			// the committed "property" is in fact the nested selector head
+			unset($this->css[$this->at][$this->selector][$this->property]);
+		} elseif ($this->property === '') {
+			$this->rawStart = $i;
+		}
+		// seed the buffer with everything up to AND INCLUDING the '{'
+		// (the scanner itself starts at the next char; depth 1 = the nested
+		// rule whose opening brace triggered the guard)
+		$this->rawTail = rtrim(substr($string, $this->rawStart, $i - $this->rawStart + 1));
+		$this->rawDepth = 1;
+		$this->rawString = '';
+		$this->rawComment = false;
+		$this->property = '';
+		$this->sub_value = '';
+		$this->sub_value_arr = [];
+		$this->value = '';
+		$this->status = 'raw';
+		$this->log('Nested rule detected: the rest of the declaration block is kept un-minified', 'Warning');
+	}
+
+	/**
 	 * Explodes selectors
 	 * @access private
 	 * @version 1.0
 	 */
 	public function explode_selectors() {
 		// Explode multiple selectors
-		if ($this->get_cfg('merge_selectors') === 1) {
+		if ($this->get_cfg('merge_selectors') === 1 && !isset($this->css[$this->at][$this->selector][Token::RAW])) {
 			$new_sels = [];
 			$lastpos = 0;
 			$this->sel_separate[] = strlen($this->selector);
