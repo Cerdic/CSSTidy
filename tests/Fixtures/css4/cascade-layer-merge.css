@@ -1,0 +1,3 @@
+@layer a { .x { color:red } .y { color:red } }
+@layer b { .z { color:red } }
+.top { color:red }
