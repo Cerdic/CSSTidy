@@ -453,9 +453,8 @@ class Parser {
 			return $add;
 		}
 
-		if ($add === '\\') {
-			$this->log('Removed unnecessary backslash', 'Information');
-		}
+		// $add is necessarily '\' here (see the condition above)
+		$this->log('Removed unnecessary backslash', 'Information');
 		return '';
 	}
 
@@ -822,7 +821,8 @@ class Parser {
 						$this->cur_string[] = $string[$i];
 						$this->str_char[] = $string[$i] === '(' ? ')' : $string[$i];
 						$this->from[] = 'instr';
-						$this->quoted_string[] = ($_str_char === ')' && $string[$i] !== '(' && trim($_cur_string)==='(')?$_quoted_string:!($string[$i] === '(');
+						// $_str_char is ')' here (see the condition above)
+						$this->quoted_string[] = ($string[$i] !== '(' && trim($_cur_string)==='(') ? $_quoted_string : !($string[$i] === '(');
 						continue 2;
 					}
 
