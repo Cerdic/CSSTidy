@@ -43,10 +43,6 @@
  * @version 3.0.0
  */
 
-if (version_compare(PHP_VERSION, '5.4', '<')) {
-	die('Requires PHP 5.4 or above');
-}
-
 require_once __DIR__ . '/src/Token.php';
 require_once __DIR__ . '/src/Data.php';
 require_once __DIR__ . '/src/Optimiser.php';
