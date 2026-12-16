@@ -17,7 +17,7 @@
         "php": "^7.4 || ^8"
     },
     "require-dev": {
-        "phpstan/phpstan": "^1.4",
+        "phpstan/phpstan": "^2.2",
         "phpunit/phpunit": "^8.5 || ^9.5 || ^10.5"
     },
     "autoload": {
