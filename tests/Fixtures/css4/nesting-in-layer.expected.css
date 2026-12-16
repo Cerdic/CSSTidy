@@ -1,0 +1,6 @@
+@layer components {
+.card {
+margin:10px;
+&:hover { box-shadow: 0 0 1px }
+}
+}

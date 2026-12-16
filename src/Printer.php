@@ -237,6 +237,12 @@ class Printer {
 					}
 					break;
 
+				case Token::RAW:
+					// verbatim tail of a rule with nested rules: no template
+					// decoration, no semicolon — just the raw source
+					$out .= $this->_htmlsp($token[1], $plain) . "\n";
+					break;
+
 				case Token::SEL_END:
 					$out .= $template[7];
 					if ($this->_seeknocomment($key, 1) != Token::AT_END)
@@ -352,6 +358,12 @@ class Printer {
 					'-' => []  // IE6 hacks
 				];
 				foreach ($vali as $property => $valj) {
+					if ($property === Token::RAW) {
+						// verbatim nested-rule tail (issue #97 phase 4),
+						// emitted after the parsed declarations of the block
+						$this->parser->_add_token(Token::RAW, $valj, true);
+						continue;
+					}
 					if (strncmp($property,"//",2)!==0) {
 						$matches = [];
 						if ($sort_properties && preg_match('/^(\*|_|\/|-)(?!(ms|moz|o\b|xv|atsc|wap|khtml|webkit|ah|hp|ro|rim|tc)-)/', $property, $matches)) {

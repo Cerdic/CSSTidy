@@ -1230,6 +1230,12 @@ class Optimiser {
 		// change left <-> right in properties name and values
 		foreach ($array as $propertie => $value) {
 
+			// verbatim nested rules are not reversed (opaque text)
+			if ($propertie === Token::RAW) {
+				$return[$propertie] = $value;
+				continue;
+			}
+
 			if (method_exists($this, $m = 'reverse_left_and_right_' . str_replace('-','_',trim($propertie)))) {
 				$value = $this->$m($value);
 			}
