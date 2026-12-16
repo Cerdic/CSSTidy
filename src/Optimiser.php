@@ -483,7 +483,6 @@ class Optimiser {
 			return false;
 		}
 
-		$units = & $this->parser->data['csstidy']['units'];
 		$return = [0, ''];
 
 		$return[0] = floatval($string);
@@ -496,7 +495,16 @@ class Optimiser {
 		}
 
 		// Look for unit and split from value if exists
-		foreach ($units as $unit) {
+		// NB: longest units are tested first, so 'vh' can never win over
+		// 'svh', 'dvh', 'cqh'… nor 's' over 'ms' regardless of data order.
+		static $sorted_units = null;
+		if ($sorted_units === null) {
+			$sorted_units = $this->parser->data['csstidy']['units'];
+			usort($sorted_units, function ($a, $b) {
+				return strlen($b) - strlen($a);
+			});
+		}
+		foreach ($sorted_units as $unit) {
 			$expectUnitAt = strlen($string) - strlen($unit);
 			if (!($unitInString = stristr($string, $unit))) { // mb_strpos() fails with "false"
 				continue;

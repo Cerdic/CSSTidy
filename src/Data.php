@@ -103,7 +103,19 @@ final class Data {
 		 * @global array $data['csstidy']['units']
 		 * @version 1.0
 		 */
-		$data['csstidy']['units'] = ['in','cm','mm','pt','pc','px','rem','em','%','ex','gd','vw','vh','vm','deg','grad','rad','turn','ms','s','khz','hz','ch','vmin','vmax','dpi','dpcm','dppx'];
+		$data['csstidy']['units'] = ['in','cm','mm','pt','pc','px','rem','em','%','ex','gd','vw','vh','vm','deg','grad','rad','turn','ms','s','khz','hz','ch','vmin','vmax','dpi','dpcm','dppx',
+													// CSS4 viewport units (css-viewport-1), container query units
+													// (css-contain-3), and font-relative units (css-sizing-4/css-values-4)
+													// (AnalyseCssNumber matches the longest unit first, so order
+													// here doesn't matter — 'vh' never wins over 'svh'/'cqh'…;
+													// 'fr' is deliberately NOT a number unit: stripping a
+													// track's `0fr` to `0` would corrupt grid-template-*)
+													'q','vi','vb',
+													'svw','svh','svi','svb','svmin','svmax',
+													'lvw','lvh','lvi','lvb','lvmin','lvmax',
+													'dvw','dvh','dvi','dvb','dvmin','dvmax',
+													'cqw','cqh','cqi','cqb','cqmin','cqmax',
+													'cap','ic','lh','rlh','rex','ric','rcap'];
 
 		/**
 		 * Available at-rules
@@ -327,6 +339,8 @@ final class Data {
 		$data['csstidy']['replace_colors']['wheat'] = '#f5deb3';
 		$data['csstidy']['replace_colors']['whitesmoke'] = '#f5f5f5';
 		$data['csstidy']['replace_colors']['yellowgreen'] = '#9acd32';
+		// CSS4 named color (css-color-4), compressible to its 3-digit hex form
+		$data['csstidy']['replace_colors']['rebeccapurple'] = '#663399';
 
 		/**
 		 * A list of all shorthand properties that are devided into four properties and/or have four subvalues
