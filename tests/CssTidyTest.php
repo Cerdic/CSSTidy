@@ -2,16 +2,16 @@
 
 namespace Cerdic\CssTidy\Test;
 
-use csstidy;
+use Cerdic\CssTidy\Parser;
 
 /**
- * @covers csstidy
+ * @covers \Cerdic\CssTidy\Parser
  */
 class CssTidyTest extends TestCase {
 	private $csstidy;
 
 	protected function setUp(): void {
-		$this->csstidy = new csstidy;
+		$this->csstidy = new Parser();
 	}
 
 	public static function dataGetSetCfg() {
@@ -34,7 +34,7 @@ class CssTidyTest extends TestCase {
 	/**
 	 * @dataProvider dataGetSetCfg
 	 *
-	 * @covers csstidy_optimise
+	 * @covers \Cerdic\CssTidy\Optimiser
 	 */
 	public function testGetSetCfg($expected, $expected_success, $setting, $value) {
 		// Given
@@ -51,8 +51,8 @@ class CssTidyTest extends TestCase {
 	}
 
 	/**
-	 * @covers csstidy_optimise
-	 * @covers csstidy_print
+	 * @covers \Cerdic\CssTidy\Optimiser
+	 * @covers \Cerdic\CssTidy\Printer
 	 */
 	public function testGetSetCfgByArray() {
 		// Given
@@ -82,8 +82,8 @@ class CssTidyTest extends TestCase {
 	/**
 	 * @dataProvider dataParse
 	 *
-	 * @covers csstidy_optimise
-	 * @covers csstidy_print
+	 * @covers \Cerdic\CssTidy\Optimiser
+	 * @covers \Cerdic\CssTidy\Printer
 	 */
 	public function testParse($expectedReturnValue, $expected, $setting, $cssCode) {
 		// Given

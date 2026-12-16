@@ -292,7 +292,6 @@ class Parser {
 		$this->set_cfg('template','default'); // call load_template
 		$this->optimise = new Optimiser($this);
 
-		// @phpstan-ignore-next-line
 		$this->tokens_list = & $this->data['csstidy']['tokens'];
 	}
 
