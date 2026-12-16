@@ -15,9 +15,12 @@
 	</testsuites>
 	<source>
 		<include>
-			<file>class.csstidy.php</file>
-			<file>class.csstidy_optimise.php</file>
-			<file>class.csstidy_print.php</file>
+			<file>src/Parser.php</file>
+			<file>src/Optimiser.php</file>
+			<file>src/Printer.php</file>
+			<file>src/Token.php</file>
+			<file>src/Data.php</file>
+			<file>compat.php</file>
 		</include>
 	</source>
 </phpunit>

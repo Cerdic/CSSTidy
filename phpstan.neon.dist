@@ -4,7 +4,10 @@ includes:
 parameters:
   phpVersion: 70100
   paths:
-    - class.csstidy.php
-    - class.csstidy_optimise.php
-    - class.csstidy_print.php
+    - src/Parser.php
+    - src/Optimiser.php
+    - src/Printer.php
+    - src/Token.php
+    - src/Data.php
+    - compat.php
   level: 4
