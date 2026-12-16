@@ -11,7 +11,7 @@
         <cache>.phpdoc/cache</cache>
     </paths>
 
-    <version number="2.2.2">
+    <version number="3.0.0">
         <api>
             <source dsn=".">
                 <path>src/Parser.php</path>

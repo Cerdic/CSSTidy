@@ -2,7 +2,9 @@
 
 CSSTidy is a CSS minifier
 
-* class.csstidy.php is the parser
+* src/Parser.php is the parser (`Cerdic\CssTidy\Parser`)
+* src/Printer.php is the printer (`Cerdic\CssTidy\Printer`)
+* src/Optimiser.php is the optimiser (`Cerdic\CssTidy\Optimiser`)
 * bin/pcsstidy is the standalone command line executable
 
 This class represents a CSS parser which reads CSS code and saves it in an array.
@@ -14,8 +16,11 @@ Additional to that it applies some optimisations and fixes to the CSS code.
 ## Usage
 
 ```php
-include('class.csstidy.php');
-$csstidy = new csstidy();
+require 'vendor/autoload.php';
+
+use Cerdic\CssTidy\Parser;
+
+$csstidy = new Parser();
 
 // Set some options :
 $csstidy->set_cfg('optimise_shorthands', 2);
@@ -28,8 +33,36 @@ $csstidy->parse($css_code);
 $css_code_opt = $csstidy->print->plain();
 ```
 
+Alternatively the CLI can be used directly:
+
+```sh
+bin/pcsstidy --template=highest input.css > input.min.css
+```
+
+## Backward compatibility (legacy v2 API)
+
+Since v3.0.0 the code lives in the `Cerdic\CssTidy` namespace.
+The legacy API remains available (but deprecated) through the compatibility
+layer `compat.php`, which is loaded automatically by composer and by the
+legacy `class.csstidy.php` / `class.csstidy_print.php` /
+`class.csstidy_optimise.php` / `data.inc.php` wrappers:
+
+* the classes `csstidy`, `csstidy_print`, `csstidy_optimise`
+  (aliases of `Cerdic\CssTidy\Parser`, `Printer`, `Optimiser`)
+* the global constants `AT_START`, `AT_END`, `SEL_START`, `SEL_END`,
+  `PROPERTY`, `VALUE`, `COMMENT`, `IMPORTANT_COMMENT`, `DEFAULT_AT`
+  (see `Cerdic\CssTidy\Token`)
+
 ## Changelog
 
+* v3.0.0 :
+  * structural refactoring: the code now lives in `src/` under the
+    PSR-4 namespace `Cerdic\CssTidy` (`Parser`, `Printer`, `Optimiser`,
+    `Token`, `Data`)
+  * the legacy classes/constants remain usable through a compatibility
+    layer (deprecated, see above)
+  * the web interface (css_optimiser.php) has been removed,
+    bin/pcsstidy remains the standalone tool
 * v2.2.0 :
   * test suite switch to phpunit
 * v2.1.0 :
