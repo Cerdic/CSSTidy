@@ -2,7 +2,7 @@ includes:
   - phpstan-baseline.neon
 
 parameters:
-  phpVersion: 70100
+  phpVersion: 70400
   paths:
     - src/Parser.php
     - src/Optimiser.php
