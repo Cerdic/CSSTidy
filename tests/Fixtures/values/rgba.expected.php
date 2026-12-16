@@ -1,25 +1,25 @@
 <?php
 
-return array(
-	'white' => array(
+return [
+	'white' => [
 		'color' => '#fff'
-	),
-	'white10' => array(
+	],
+	'white10' => [
 		'color' => '#ffffff1a'
-	),
-	'white10d' => array(
+	],
+	'white10d' => [
 		'color' => '#ffffff1a'
-	),
-	'white20' => array(
+	],
+	'white20' => [
 		'color' => '#fff3'
-	),
-	'white20d' => array(
+	],
+	'white20d' => [
 		'color' => '#fff3'
-	),
-	'white30' => array(
+	],
+	'white30' => [
 		'color' => '#ffffff4d'
-	),
-	'white30d' => array(
+	],
+	'white30d' => [
 		'color' => '#ffffff4d'
-	),
-);
+	],
+];

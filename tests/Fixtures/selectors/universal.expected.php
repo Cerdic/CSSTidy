@@ -1,8 +1,8 @@
 <?php
 
-return  array (
+return  [
   '*' => 
-  array (
+  [
     'display' => 'inherit',
-  ),
-);
+  ],
+];

@@ -62,13 +62,13 @@ class Parser {
 	 * @var array
 	 * @access public
 	 */
-	public array $css = array();
+	public array $css = [];
 	/**
 	 * Saves the parsed CSS (raw)
 	 * @var array
 	 * @access private
 	 */
-	public array $tokens = array();
+	public array $tokens = [];
 	/**
 	 * Printer class
 	 * @see Printer
@@ -94,7 +94,7 @@ class Parser {
 	 * @var array
 	 * @access private
 	 */
-	public array $import = array();
+	public array $import = [];
 	/**
 	 * Saves the namespace
 	 * @var string
@@ -117,7 +117,7 @@ class Parser {
 	 * @var array
 	 * @access private
 	 */
-	public array $settings = array();
+	public array $settings = [];
 	/**
 	 * Saves the parser-status.
 	 *
@@ -163,7 +163,7 @@ class Parser {
 	 * @var array
 	 * @access private
 	 */
-	public array $sel_separate = array();
+	public array $sel_separate = [];
 	/**
 	 * Saves the current value
 	 * @var string
@@ -187,20 +187,20 @@ class Parser {
 	 * @see sub_value
 	 * @access private
 	 */
-	public array $sub_value_arr = array();
+	public array $sub_value_arr = [];
 	/**
 	 * Saves the stack of characters that opened the current strings
 	 * @var array
 	 * @access private
 	 */
-	public array $str_char = array();
-	public array $cur_string = array();
+	public array $str_char = [];
+	public array $cur_string = [];
 	/**
 	 * Status from which the parser switched to ic or instr
 	 * @var array
 	 * @access private
 	 */
-	public array $from = array();
+	public array $from = [];
 
 	/**
 	 * =true if in invalid at-rule
@@ -219,7 +219,7 @@ class Parser {
 	 * @var array
 	 * @access private
 	 */
-	public array $log = array();
+	public array $log = [];
 	/**
 	 * Saves the line number
 	 * @var integer
@@ -231,7 +231,7 @@ class Parser {
 	 * @var array
 	 * @access private
 	 */
-	public array $quoted_string = array();
+	public array $quoted_string = [];
 
 	/**
 	 * List of tokens
@@ -245,9 +245,9 @@ class Parser {
 	 * 
 	 * @todo array{csstidy:array<string,mixed>}
 	 */
-	public array $data = array();
+	public array $data = [];
 
-	public array $template = array();
+	public array $template = [];
 
 	/**
 	 * Loads standard template and sets default settings
@@ -390,7 +390,7 @@ class Parser {
 				array_pop($this->tokens);
 			}
 			else {
-				$this->tokens[] = array($type, ($type == Token::COMMENT or $type == Token::IMPORTANT_COMMENT) ? $data : trim($data));
+				$this->tokens[] = [$type, ($type == Token::COMMENT or $type == Token::IMPORTANT_COMMENT) ? $data : trim($data)];
 			}
 		}
 	}
@@ -408,7 +408,7 @@ class Parser {
 			$line = $this->line;
 		}
 		$line = intval($line);
-		$add = array('m' => $message, 't' => $type);
+		$add = ['m' => $message, 't' => $type];
 		if (!isset($this->log[$line]) || !in_array($add, $this->log[$line])) {
 			$this->log[$line][] = $add;
 		}
@@ -528,7 +528,7 @@ class Parser {
 		$at_rules = & $this->data['csstidy']['at_rules'];
 		$quoted_string_properties = & $this->data['csstidy']['quoted_string_properties'];
 
-		$this->css = array();
+		$this->css = [];
 		$this->print->input_css = $string;
 		$string = str_replace("\r\n", "\n", $string) . ' ';
 		$cur_comment = '';
@@ -557,7 +557,7 @@ class Parser {
 							$cur_at .= $this->_unicode($string, $i);
 						}
 						// fix for complicated media, i.e @media screen and (-webkit-min-device-pixel-ratio:1.5)
-						elseif (in_array($string[$i], array('(', ')', ':', '.', '/'))) {
+						elseif (in_array($string[$i], ['(', ')', ':', '.', '/'])) {
 							$cur_at .= $string[$i];
 						}
 					} else {
@@ -631,13 +631,13 @@ class Parser {
 							$this->_add_token(Token::AT_END, $this->at);
 							$this->at = $this->css_close_media_section($this->at);
 							$this->selector = '';
-							$this->sel_separate = array();
+							$this->sel_separate = [];
 						} elseif ($string[$i] === ',') {
 							$this->selector = trim($this->selector) . ',';
 							$this->sel_separate[] = strlen($this->selector);
 						} elseif ($string[$i] === '\\') {
 							$this->selector .= $this->_unicode($string, $i);
-						} elseif ($string[$i] === '*' && @in_array($string[$i + 1], array('.', '#', '[', ':')) && ($i==0 OR $string[$i - 1]!=='/')) {
+						} elseif ($string[$i] === '*' && @in_array($string[$i + 1], ['.', '#', '[', ':']) && ($i==0 OR $string[$i - 1]!=='/')) {
 							// remove unnecessary universal selector, FS#147, but not comment in selector
 						} else {
 							$this->selector .= $string[$i];
@@ -725,10 +725,10 @@ class Parser {
 										break;
 								}
 
-								$this->sub_value_arr = array();
+								$this->sub_value_arr = [];
 								$this->sub_value = '';
 								$this->selector = '';
-								$this->sel_separate = array();
+								$this->sel_separate = [];
 							} else {
 								$this->status = 'ip';
 							}
@@ -780,7 +780,7 @@ class Parser {
 							}
 
 							$this->property = '';
-							$this->sub_value_arr = array();
+							$this->sub_value_arr = [];
 							$this->value = '';
 						}
 						if ($string[$i] === '}') {
@@ -946,7 +946,7 @@ class Parser {
 	public function explode_selectors() {
 		// Explode multiple selectors
 		if ($this->get_cfg('merge_selectors') === 1) {
-			$new_sels = array();
+			$new_sels = [];
 			$lastpos = 0;
 			$this->sel_separate[] = strlen($this->selector);
 			foreach ($this->sel_separate as $num => $pos) {
@@ -967,7 +967,7 @@ class Parser {
 				unset($this->css[$this->at][$this->selector]);
 			}
 		}
-		$this->sel_separate = array();
+		$this->sel_separate = [];
 	}
 
 	/**
@@ -1273,9 +1273,9 @@ class Parser {
 		$value = trim($value);
 
 		// Case: empty
-		if (!$value) return array();
+		if (!$value) return [];
 
-		$strings = array();
+		$strings = [];
 
 		$in_str = false;
 		$current_string = '';

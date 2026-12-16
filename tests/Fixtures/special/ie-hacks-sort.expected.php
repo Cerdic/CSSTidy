@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
 'fakeList a' =>
-    array (
+    [
       'width' => '100%',
       'display' => 'block',
       'height' => '30px',
@@ -13,5 +13,5 @@ return array (
       '*line-height' => '17',
       '/line-height' => 'none',
       '_background-image' => 'url(/ttt/gf.gif)',
-    ),
-);
+    ],
+];

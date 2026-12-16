@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
   'a' => 
-  array (
+  [
 	'background' => '1px',
 	'background-color' => '#1',
 	'background-image' => '1',
@@ -125,5 +125,5 @@ return array (
 	'richness' => '1',
 	'speak-punctuation' => '1',
 	'speak-numeral' => '1',
-  ),
-);
+  ],
+];

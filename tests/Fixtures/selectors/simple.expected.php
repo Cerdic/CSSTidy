@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
   'a[foo="bar"].class#id:hover' => 
-  array (
+  [
     'display' => 'inherit',
-  ),
-);
+  ],
+];

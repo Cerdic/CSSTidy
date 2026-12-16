@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
 	'a' =>
-	array (
+	[
 		'--color' => '1',
 		'alignment-adjust' => '1',
 		'alignment-baseline' => '1',
@@ -295,5 +295,5 @@ return array (
 		'word-spacing' => '1px',
 		'word-wrap' => '1',
 		'z-index' => '1',
-	),
-);
+	],
+];

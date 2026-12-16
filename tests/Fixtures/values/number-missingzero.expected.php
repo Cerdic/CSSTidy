@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
   'a,b' => 
-  array (
+  [
 	'font-size' => '.1em',
-  ),
-);
+  ],
+];

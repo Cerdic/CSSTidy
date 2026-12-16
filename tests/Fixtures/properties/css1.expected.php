@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
   'a' => 
-  array (
+  [
 	'background' => '1px',
 	'background-color' => '#1',
 	'background-image' => '1',
@@ -56,5 +56,5 @@ return array (
 	'white-space' => '1',
 	'vertical-align' => '1',
 	'width' => '1px',
-  ),
-);
+  ],
+];

@@ -1,8 +1,8 @@
 <?php
 
-return array (
+return [
   'div:lang(en)' => 
-  array (
+  [
     'display' => 'inherit',
-  ),
-);
+  ],
+];
