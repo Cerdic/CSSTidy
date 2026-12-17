@@ -39,7 +39,7 @@ $css_code_opt = $csstidy->print->plain();
 Alternatively the CLI can be used directly:
 
 ```sh
-bin/pcsstidy --template=highest input.css > input.min.css
+bin/pcsstidy --template=highest --css_level=CSS4.0 input.css > input.min.css
 ```
 
 ## CSS4 support
