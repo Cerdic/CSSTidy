@@ -40,7 +40,7 @@
  * @license http://opensource.org/licenses/lgpl-license.php GNU Lesser General Public License
  * @package csstidy
  * @author Cedric Morin (cedric at yterium dot com) 2026
- * @version 3.0.0
+ * @version 3.1.0
  */
 
 require_once __DIR__ . '/src/Token.php';

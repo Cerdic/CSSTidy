@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file.
 
+## 3.1.0
+
+CSS Level 4 support (https://github.com/Cerdic/CSSTidy/issues/97):
+
+* new `css_level` value `'CSS4.0'`: levels are now an ordered ladder
+  (`CSS1.0 < CSS2.0 < CSS2.1 < CSS3.0 < CSS4.0`), `'CSS1'`/`'CSS2'`
+  spellings keep working; the default remains `CSS3.0`
+* **no more data loss**: range media queries
+  (`@media (width >= 600px)`) keep their operators — previously the
+  `>=`, `<=`, `<`, `=` characters were silently eaten; unknown at-rules
+  (`@whatever { … }`) and their content are kept instead of dropped
+* registered CSS4 at-rules: `@layer` (statement + block), `@scope`,
+  `@starting-style`, `@property`, `@position-try`,
+  `@font-palette-values`
+* ~110 shipped CSS4 properties whitelisted (grid, logical properties,
+  `inset`, `rotate/scale/translate`, `mask`, `accent-color`, …) and
+  CSS4 units (`dvh/svh/lh`, container query units, `q`, `cap`, `ic`…)
+* new shorthands optimisations: `top/right/bottom/left` → `inset`,
+  two-value shorthands (`gap`, `place-content/items/self`,
+  `margin-block/inline`, `padding-block/inline`, `inset-block/inline`,
+  `border-block/inline-*`, `overscroll-behavior`)
+* colors: opaque alpha dropped (`rgb(255 0 0 / 1)` → `red`,
+  `#ff0000ff` → `red`), `rebeccapurple` → `#639`
+* CSS nesting is **not corrupted anymore**: rules containing nested
+  rules are preserved verbatim (minification of nested rules is
+  planned for a future version)
+* 210 unit tests, PHP 7.4 → 8.6
+
 ## 3.0.0
 
 * structural refactoring: the code now lives in `src/` under the

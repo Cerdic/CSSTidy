@@ -13,6 +13,9 @@ thus has full CSS3 support and a higher reliability. The downside of not using r
 is a lower speed though.
 Additional to that it applies some optimisations and fixes to the CSS code.
 
+Since v3.1 the parser also understands the CSS Level 4 features that browsers
+ship today — see "CSS4 support" below.
+
 ## Usage
 
 ```php
@@ -38,6 +41,39 @@ Alternatively the CLI can be used directly:
 ```sh
 bin/pcsstidy --template=highest input.css > input.min.css
 ```
+
+## CSS4 support
+
+Enable the CSS4 property/validation level explicitly (the default stays `CSS3.0`):
+
+```php
+$csstidy->set_cfg('css_level', 'CSS4.0'); // or: bin/pcsstidy --css_level=CSS4.0
+```
+
+Minified / understood as CSS4 since v3.1:
+
+* at-rules: `@layer` (statement and block, order preserved — it is cascade
+  order), `@scope`, `@starting-style`, `@property`, `@position-try`,
+  `@font-palette-values`; any **unknown** at-rule is kept as-is, never dropped
+* media/container/supports queries incl. range syntax:
+  `@media (40rem <= width < 65rem)`
+* shorthands: `top/right/bottom/left` → `inset`, and the two-value pairs
+  `gap`, `place-content/items/self`, `margin-block/inline`,
+  `padding-block/inline`, `inset-block/inline`, `border-block/inline-*`,
+  `overscroll-behavior`
+* colors: modern functions kept intact (`oklch()`, `lab()`, `color-mix()`…),
+  opaque alpha removed (`rgb(255 0 0 / 1)` → `red`, `#ff0000ff` → `red`),
+  `rebeccapurple` → `#639`
+* units: `svh/dvh/lvh/…`, container query units (`cqw`…), `cap`, `ic`, `lh`,
+  `rlh`, `q`…
+* selectors: `:is()`, `:where()`, `:has()` pass through untouched
+
+Kept verbatim (valid output, simply not re-optimised yet):
+
+* **CSS nesting** (`.card { color: red; &:hover { … } }`): nested rules are
+  preserved byte-for-byte; declarations before the first nested rule stay
+  optimised. Full nesting support (selector flattening, `&` substitution)
+  requires an AST re-architecture and is planned (issue #97).
 
 ## Backward compatibility (legacy v2 API)
 

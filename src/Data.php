@@ -40,7 +40,7 @@ namespace Cerdic\CssTidy;
  * `$data['csstidy'][...]` structure.
  *
  * @package csstidy
- * @version 3.0.0
+ * @version 3.1.0
  */
 final class Data {
 

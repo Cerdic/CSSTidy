@@ -46,7 +46,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . 'Token.php';
  *
  * @package csstidy
  * @author Florian Schmitz (floele at gmail dot com) 2005-2006
- * @version 3.0.0
+ * @version 3.1.0
  */
 class Printer {
 
