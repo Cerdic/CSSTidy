@@ -11,7 +11,7 @@
         <cache>.phpdoc/cache</cache>
     </paths>
 
-    <version number="2.2.1">
+    <version number="2.2.2">
         <api>
             <source dsn=".">
                 <path>class.csstidy_optimise.php</path>

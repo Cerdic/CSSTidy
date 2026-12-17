@@ -70,7 +70,7 @@ require(__DIR__ . DIRECTORY_SEPARATOR . 'class.csstidy_optimise.php');
  * An online version should be available here: http://cdburnerxp.se/cssparse/css_optimiser.php
  * @package csstidy
  * @author Florian Schmitz (floele at gmail dot com) 2005-2006
- * @version 2.2.1
+ * @version 2.2.2
  */
 class csstidy {
 
@@ -123,7 +123,7 @@ class csstidy {
 	 * @var string
 	 * @access private
 	 */
-	public $version = '2.2.1';
+	public $version = '2.2.2';
 	/**
 	 * Stores the settings
 	 * @var array
