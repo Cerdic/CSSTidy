@@ -8,7 +8,7 @@
  * `require 'class.csstidy.php'` keeps working.
  *
  * @package csstidy
- * @version 3.0.0
+ * @version 3.1.0
  * @see compat.php
  */
 require_once __DIR__ . '/compat.php';

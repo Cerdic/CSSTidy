@@ -53,7 +53,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . 'Optimiser.php';
  * Additional to that it applies some optimisations and fixes to the CSS code.
  * @package csstidy
  * @author Florian Schmitz (floele at gmail dot com) 2005-2006
- * @version 3.0.0
+ * @version 3.1.0
  */
 class Parser {
 
@@ -117,7 +117,7 @@ class Parser {
 	/**
 	 * The library version
 	 */
-	const VERSION = '3.0.0';
+	const VERSION = '3.1.0';
 	/**
 	 * Stores the settings
 	 * @var array

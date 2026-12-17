@@ -7,7 +7,7 @@
  * This file only loads the backward-compatibility layer.
  *
  * @package csstidy
- * @version 3.0.0
+ * @version 3.1.0
  * @see compat.php
  */
 require_once __DIR__ . '/compat.php';

@@ -41,7 +41,7 @@ namespace Cerdic\CssTidy;
  * remain defined for backward compatibility by compat.php.
  *
  * @package csstidy
- * @version 3.0.0
+ * @version 3.1.0
  */
 final class Token
 {
