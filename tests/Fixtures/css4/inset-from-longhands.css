@@ -1,0 +1,11 @@
+.crayon-html:before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: -1.5rem;
+  right: -1.5rem;
+  top: -1.5rem;
+  bottom: -1.5rem;
+}
+.partial { top:0; right:0; bottom:0; }
+.asymmetric { top:0; right:1px; bottom:2px; left:1px; }
