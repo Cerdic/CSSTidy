@@ -1,0 +1,1 @@
+.layout{display:grid;grid-template-columns:100px 100px;grid-template-areas:".header .header" ".content .side"}

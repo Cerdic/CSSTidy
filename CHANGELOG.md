@@ -25,6 +25,10 @@ CSS Level 4 support (https://github.com/Cerdic/CSSTidy/issues/97):
   `border-block/inline-*`, `overscroll-behavior`)
 * colors: opaque alpha dropped (`rgb(255 0 0 / 1)` → `red`,
   `#ff0000ff` → `red`), `rebeccapurple` → `#639`
+* vendor-prefixed properties (`-webkit-`, `-moz-`, `-ms-`, `-o-`,
+  `-khtml-`, `-epub-`, `-wap-`, `-atsc-`, `-xv-`) are no longer reported
+  "Invalid property" nor discarded with `discard_invalid_properties`
+  (fixes #78)
 * CSS nesting is **not corrupted anymore**: rules containing nested
   rules are preserved verbatim (minification of nested rules is
   planned for a future version)

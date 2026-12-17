@@ -67,6 +67,8 @@ Minified / understood as CSS4 since v3.1:
 * units: `svh/dvh/lvh/…`, container query units (`cqw`…), `cap`, `ic`, `lh`,
   `rlh`, `q`…
 * selectors: `:is()`, `:where()`, `:has()` pass through untouched
+* vendor-prefixed properties (`-webkit-`, `-moz-`, `-ms-`, `-o-`, `-khtml-`…)
+  are accepted: never flagged as invalid, never discarded (see #78)
 
 Kept verbatim (valid output, simply not re-optimised yet):
 

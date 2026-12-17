@@ -1,0 +1,22 @@
+/* the exact property list reported in https://github.com/Cerdic/CSSTidy/issues/78 */
+.test {
+	grid-area: 1 / 2;
+	grid-template-columns: 100px;
+	grid-template-rows: 50px;
+	-ms-grid-columns: 100px 100px;
+	-ms-grid-column: 1;
+	-ms-grid-column-span: 2;
+	-ms-grid-rows: 50px;
+	-ms-grid-row: 1;
+	-ms-flex-line-pack: center;
+	align-content: center;
+	-webkit-transition: all .3s;
+	-o-transition: all .3s;
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	-webkit-appearance: none;
+}
