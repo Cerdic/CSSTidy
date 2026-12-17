@@ -1,0 +1,4 @@
+.modal-header .btn-close {
+  padding: calc(var(--bs-modal-header-padding-y) * 0.5) calc(var(--bs-modal-header-padding-x) * 0.5);
+}
+.two-calcs { margin: calc(var(--a) + 1px) calc(var(--b) + 2px); }

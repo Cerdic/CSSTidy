@@ -1,0 +1,23 @@
+.single-function {
+width:calc(var(--x) * 0.5)
+}
+
+.simple-ops {
+width:calc(100% - 2px)
+}
+
+.nested-min-then-calc {
+gap:min(calc(var(--a) + 1px),20px) calc(var(--b) * 2)
+}
+
+.nospace-chain {
+margin:calc(var(--a)*2) calc(var(--b)*3)
+}
+
+.clamp-chain {
+padding:clamp(1rem,2vw,3rem) calc(var(--a) + 1px)
+}
+
+.single-calc-margin {
+margin:calc(var(--x) * 0.5)
+}
