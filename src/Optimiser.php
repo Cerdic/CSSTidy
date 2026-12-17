@@ -40,7 +40,7 @@ namespace Cerdic\CssTidy;
  *
  * @package csstidy
  * @author Florian Schmitz (floele at gmail dot com) 2005-2006
- * @version 3.1.0
+ * @version 3.1.1
  */
 class Optimiser {
 

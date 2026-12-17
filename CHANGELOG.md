@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## 3.1.1
+
+* fix data loss when a shorthand value (`margin`, `padding`,
+  `border-*`, `inset`) contains several space-separated functions:
+  `padding: calc(var(--a) * .5) calc(var(--b) * .5)` was truncated to
+  `padding:calc(var(--a)` — `dissolve_4value_shorthands()` now splits
+  values with the parenthesis-aware `explode_ws()`, which itself tracks
+  parenthesis depth correctly, and refuses to dissolve values that are
+  not 1..4 part TRBL shapes (https://github.com/Cerdic/CSSTidy/issues/106)
+* `shorthand()` collapses real parts only (paren-aware), so
+  `margin: calc(var(--x) * 2) calc(var(--x) * 2)` correctly becomes
+  `margin:calc(var(--x) * 2)`
+* RTL reversing (`reverse_left_and_right`) keeps complex un-splittable
+  shorthand values intact
+
 ## 3.1.0
 
 CSS Level 4 support (https://github.com/Cerdic/CSSTidy/issues/97):
