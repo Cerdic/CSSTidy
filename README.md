@@ -96,7 +96,7 @@ legacy `class.csstidy.php` / `class.csstidy_print.php` /
 | PHP | status |
 |---|---|
 | < 7.4 | not supported since v3.0.0 (use csstidy/css-tidy v2.x) |
-| 7.4 | minimum version, CI-tested |
+| 7.4 | minimum version, CI-tested (PHPUnit 9.6) |
 | 8.0 - 8.4 | CI-tested, zero PHP deprecation notices |
 | 8.5 | CI-tested, zero PHP deprecation notices |
 | 8.6 | CI-tested; reviewed against the PHP 8.6 upgrade notes |

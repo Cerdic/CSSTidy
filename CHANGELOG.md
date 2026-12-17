@@ -16,6 +16,9 @@ All notable changes to this project will be documented in this file.
   `margin:calc(var(--x) * 2)`
 * RTL reversing (`reverse_left_and_right`) keeps complex un-splittable
   shorthand values intact
+* note for consumers: `Data::load()` / `$parser->data['csstidy']` gained
+  the `vendor_prefixes` key with the #78 fix (additive change; the
+  legacy `data.inc.php` `$data` structure is otherwise unchanged)
 
 ## 3.1.0
 
