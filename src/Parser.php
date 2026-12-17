@@ -1464,6 +1464,27 @@ class Parser {
 	}
 
 	/**
+	 * Returns the known vendor prefix of a property name ('-webkit-' …)
+	 * or false when it doesn't start with one (issue #78)
+	 * @param string $property
+	 * @return string|false
+	 * @access public
+	 */
+	public function property_vendor_prefix($property) {
+		$property = trim($property);
+		// custom properties (--foo) start with a dash but are no prefixes
+		if ($property === '' || $property[0] !== '-' || strncmp($property, '--', 2) === 0) {
+			return false;
+		}
+		foreach ($this->data['csstidy']['vendor_prefixes'] as $prefix) {
+			if (strncmp($property, $prefix, strlen($prefix)) === 0) {
+				return $prefix;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Checks if a property is valid
 	 * @param string $property
 	 * @return bool
@@ -1478,6 +1499,13 @@ class Parser {
 			$property = trim($property);
 		}
 		$all_properties = & $this->data['csstidy']['all_properties'];
+		// vendor-prefixed property (issue #78): valid by definition —
+		// prefixed properties serve vendor engines and may implement
+		// features beyond the configured level, or none standardized at
+		// all (-webkit-touch-callout); they must never be discarded
+		if ($this->property_vendor_prefix($property) !== false) {
+			return true;
+		}
 		if (!isset($all_properties[$property])) {
 			return false;
 		}

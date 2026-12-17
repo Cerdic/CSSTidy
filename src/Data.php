@@ -864,6 +864,22 @@ final class Data {
 		$data['csstidy']['quoted_string_properties'] = ['content', 'font-family', 'quotes', 'syntax'];
 
 		/**
+		 * Vendor prefixes accepted in property names (issue #78).
+		 *
+		 * A property starting with one of these prefixes is always
+		 * considered valid: prefixed properties target vendor engines,
+		 * often implementing (or extending) features far beyond the
+		 * configured css_level (-ms-grid-column under CSS3.0), and
+		 * some have no standardized core at all (-webkit-touch-callout).
+		 * Deleting them as "invalid" breaks real CSS; a typo behind a
+		 * real prefix is the accepted trade-off.
+		 *
+		 * @global array $data['csstidy']['vendor_prefixes']
+		 * @see Cerdic\CssTidy\Parser::property_is_valid()
+		 */
+		$data['csstidy']['vendor_prefixes'] = ['-webkit-', '-moz-', '-ms-', '-o-', '-khtml-', '-epub-', '-wap-', '-atsc-', '-xv-'];
+
+		/**
 		 * An array containing all properties that can be defined multiple times without being overwritten.
 		 *
 		 * @global array $data['csstidy']['quoted_string_properties']

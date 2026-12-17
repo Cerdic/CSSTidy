@@ -1,0 +1,10 @@
+/* https://github.com/Cerdic/CSSTidy/issues/78 : "grid-template-areas …
+   require line breaks to be retained" — the quoted row strings (each on
+   its own source line) must survive, joined without corrupting them */
+.layout {
+	display: grid;
+	grid-template-columns: 100px 100px;
+	grid-template-areas:
+		".header .header"
+		".content .side";
+}

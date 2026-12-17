@@ -71,8 +71,11 @@ class CssLevelTest extends TestCase {
 			'custom prop at CSS2.1' => ['--foo', 'CSS2.1', false],
 			'custom prop at CSS3' => ['--foo', 'CSS3.0', true],
 			'custom prop at CSS4' => ['--foo', 'CSS4.0', true],
-			// vendor prefixed properties are unknown by design
-			'webkit prefixed at CSS4' => ['-webkit-foo', 'CSS4.0', false],
+			// vendor prefixed properties are valid by definition since #78
+			'webkit prefixed at CSS4' => ['-webkit-foo', 'CSS4.0', true],
+			'webkit prefixed at CSS3' => ['-webkit-transition', 'CSS3.0', true],
+			'ms prefixed at CSS3' => ['-ms-grid-column', 'CSS3.0', true],
+			'unknown prefix at CSS4' => ['-totally-unknown-x-property', 'CSS4.0', false],
 		];
 	}
 
@@ -97,6 +100,17 @@ class CssLevelTest extends TestCase {
 		$modern->set_cfg(['css_level' => 'CSS4.0', 'discard_invalid_properties' => true]);
 		$modern->parse($css);
 		$this->assertStringContainsString('inset:0', $modern->print->plain());
+	}
+
+	public function testPropertyVendorPrefix() {
+		$parser = new Parser();
+		$this->assertSame('-webkit-', $parser->property_vendor_prefix('-webkit-box-shadow'));
+		$this->assertSame('-moz-', $parser->property_vendor_prefix(' -moz-hyphens '));
+		// custom properties start with a dash but are not vendor prefixes
+		$this->assertFalse($parser->property_vendor_prefix('--ms-var'));
+		$this->assertFalse($parser->property_vendor_prefix('-x-something'));
+		$this->assertFalse($parser->property_vendor_prefix('color'));
+		$this->assertFalse($parser->property_vendor_prefix('*zoom'));
 	}
 
 	public function testCss4LevelDoesNotChangeCss3Output() {
