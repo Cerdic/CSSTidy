@@ -185,10 +185,15 @@ class Optimiser {
 			$this->parser->merge_css_blocks($this->at, $this->selector, $this->dissolve_short_bg($this->value));
 		}
 		if (isset($shorthands[$this->property])) {
-			$this->parser->merge_css_blocks($this->at, $this->selector, $this->dissolve_4value_shorthands($this->property, $this->value));
-			if (is_array($shorthands[$this->property])) {
-				$this->css[$this->at][$this->selector][$this->property] = '';
+			$dissolved = $this->dissolve_4value_shorthands($this->property, $this->value);
+			if ($dissolved !== null) {
+				$this->parser->merge_css_blocks($this->at, $this->selector, $dissolved);
+				if (is_array($shorthands[$this->property])) {
+					$this->css[$this->at][$this->selector][$this->property] = '';
+				}
 			}
+			// dissolved === null: value not in TRBL shape (e.g. multiple
+			// space-separated calc() functions) - keep the shorthand as written
 		}
 		// CSS4 two-value shorthands (gap, place-*, logical pairs):
 		// dissolve into longhands so later longhand overrides cascade correctly,
@@ -271,7 +276,14 @@ class Optimiser {
 		else
 			$values = $value;
 
-		$values = explode(' ', $values);
+		// paren-aware split (issue #106): `calc(var(--x) * 2) calc(var(--x) * 2)`
+		// is a 2-part TRBL value that can collapse to one part
+		$values = array_values(array_filter(
+			array_map('trim', $this->explode_ws(' ', $values)),
+			function ($v) {
+				return $v !== '';
+			}
+		));
 		switch (count($values)) {
 			case 4:
 				if ($values[0] == $values[1] && $values[0] == $values[2] && $values[0] == $values[3]) {
@@ -619,8 +631,8 @@ class Optimiser {
 	 * @param string $property
 	 * @param string $value
 	 * @param array|null $shorthands
-	 * @return array
-	 * @version 1.0
+	 * @return array|null null when the value is not a 1..4 part TRBL shape and must be kept as-is (issue #106)
+	 * @version 1.1
 	 * @see merge_4value_shorthands()
 	 */
 	public function dissolve_4value_shorthands($property, $value, $shorthands = null) {
@@ -628,8 +640,7 @@ class Optimiser {
 			$shorthands = & $this->parser->data['csstidy']['shorthands'];
 		}
 		if (!is_array($shorthands[$property])) {
-			$return[$property] = $value;
-			return $return;
+			return [$property => $value];
 		}
 
 		$important = '';
@@ -637,8 +648,20 @@ class Optimiser {
 			$value = $this->parser->gvw_important($value);
 			$important = '!important';
 		}
-		$values = explode(' ', $value);
+		// paren-aware split (issue #106): `calc(var(--x) * 2) calc(var(--y) * 2)`
+		// must NOT be seen as 6 values (naive explode(' ') cut the value in half)
+		$values = array_values(array_filter(
+			array_map('trim', $this->explode_ws(' ', $value)),
+			function ($v) {
+				return $v !== '';
+			}
+		));
 
+		// not a 1..4 part TRBL shape: a complex function value we cannot
+		// split safely - refuse dissolution and let the caller keep it as-is
+		if (count($values) < 1 || count($values) > 4) {
+			return null;
+		}
 
 		$return = [];
 		if (count($values) == 4) {
@@ -669,16 +692,15 @@ class Optimiser {
 	 * to border-top-left:10px 1px;border-top-right:10px 2x;...
 	 * @param string $property
 	 * @param string $value
-	 * @return array
-	 * @version 1.0
+	 * @return array|null null when the value cannot be split safely (#106)
+	 * @version 1.1
 	 * @uses dissolve_4value_shorthands()
 	 * @see merge_4value_radius_shorthands()
 	 */
 	public function dissolve_4value_radius_shorthands($property, $value) {
 		$shorthands = & $this->parser->data['csstidy']['radius_shorthands'];
 		if (!is_array($shorthands[$property])) {
-			$return[$property] = $value;
-			return $return;
+			return [$property => $value];
 		}
 
 		if (strpos($value, '/') !== false) {
@@ -686,6 +708,9 @@ class Optimiser {
 			if (count($values) == 2) {
 				$r[0] = $this->dissolve_4value_shorthands($property, trim($values[0]), $shorthands);
 				$r[1] = $this->dissolve_4value_shorthands($property, trim($values[1]), $shorthands);
+				if ($r[0] === null || $r[1] === null) {
+					return null;
+				}
 				$return = [];
 				foreach ($r[0] as $p=>$v) {
 					$return[$p] = $v;
@@ -702,16 +727,19 @@ class Optimiser {
 	}
 
 	/**
-	 * Explodes a string as explode() does, however, not if $sep is escaped or within a string.
+	 * Explodes a string as explode() does, however, not if $sep is escaped
+	 * or within a string or within (possibly nested) parentheses.
 	 * @param string $sep seperator
 	 * @param string $string
 	 * @param bool $explode_in_parenthesis
 	 * @return array
-	 * @version 1.0
+	 * @version 1.1 (issue #106: parenthesis depth is now tracked, so an inner
+	 *           ')' no longer ends the parenthetical: min(calc(a + 1), 2px))
 	 */
 	public function explode_ws($sep, $string, $explode_in_parenthesis = false) {
 		$status = 'st';
 		$to = '';
+		$paren_depth = 0;
 
 		$output = [
 			0 => '',
@@ -725,6 +753,7 @@ class Optimiser {
 					} elseif ($string[$i] === '"' || $string[$i] === '\'' || (!$explode_in_parenthesis && $string[$i] === '(') && !$this->parser->escaped($string, $i)) {
 						$status = 'str';
 						$to = ($string[$i] === '(') ? ')' : $string[$i];
+						$paren_depth = ($string[$i] === '(') ? 1 : 0;
 						(isset($output[$num])) ? $output[$num] .= $string[$i] : $output[$num] = $string[$i];
 					} else {
 						(isset($output[$num])) ? $output[$num] .= $string[$i] : $output[$num] = $string[$i];
@@ -732,7 +761,24 @@ class Optimiser {
 					break;
 
 				case 'str':
-					if ($string[$i] == $to && !$this->parser->escaped($string, $i)) {
+					if ($string[$i] === '\\' && !$this->parser->escaped($string, $i)) {
+						// keep escaped chars verbatim, they can't close anything
+						$next = ($string[$i + 1] ?? '');
+						(isset($output[$num])) ? $output[$num] .= $string[$i] . $next : $output[$num] = $string[$i] . $next;
+						++$i;
+						break;
+					}
+					if ($to === ')') {
+						if ($string[$i] === '(') {
+							++$paren_depth;
+						} elseif ($string[$i] === ')' && !$this->parser->escaped($string, $i)) {
+							// only the outermost ')' ends the parenthetical
+							if (--$paren_depth <= 0) {
+								$paren_depth = 0;
+								$status = 'st';
+							}
+						}
+					} elseif ($string[$i] == $to && !$this->parser->escaped($string, $i)) {
 						$status = 'st';
 					}
 					(isset($output[$num])) ? $output[$num] .= $string[$i] : $output[$num] = $string[$i];
@@ -1274,6 +1320,9 @@ class Optimiser {
 			$property_right = $shorthands[$property][1];
 			$property_left = $shorthands[$property][3];
 			$v = $this->dissolve_4value_shorthands($property, $value);
+			if ($v === null || !isset($v[$property_left], $v[$property_right])) {
+				return $value;
+			}
 			if ($v[$property_left] !== $v[$property_right]) {
 				$r = $v[$property_right];
 				$v[$property_right] = $v[$property_left];
@@ -1296,6 +1345,9 @@ class Optimiser {
 		$shorthands = & $this->parser->data['csstidy']['radius_shorthands'];
 		if (isset($shorthands[$property])) {
 			$v = $this->dissolve_4value_radius_shorthands($property, $value);
+			if ($v === null || !isset($v[$shorthands[$property][0]], $v[$shorthands[$property][1]], $v[$shorthands[$property][2]], $v[$shorthands[$property][3]])) {
+				return $value;
+			}
 			if ($v[$shorthands[$property][0]] !== $v[$shorthands[$property][1]]
 			  or $v[$shorthands[$property][2]] !== $v[$shorthands[$property][3]]) {
 				$r = [
