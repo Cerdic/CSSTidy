@@ -72,54 +72,12 @@ Notes:
 
 ## Changelog
 
-* v3.0.0 :
-  * structural refactoring: the code now lives in `src/` under the
-    PSR-4 namespace `Cerdic\CssTidy` (`Parser`, `Printer`, `Optimiser`,
-    `Token`, `Data`)
-  * PHP 7.4 is now the minimal version; tested up to PHP 8.6
-  * the legacy classes/constants remain usable through a compatibility
-    layer (deprecated, see above)
-  * the web interface (css_optimiser.php) has been removed,
-    bin/pcsstidy remains the standalone tool
-* v2.2.0 :
-  * test suite switch to phpunit
-* v2.1.0 :
-  * fix issues with css4 colors
-* v2.0.0 :
-  * PHP 7.1 is the minimal version. Compatible PHP 8.0 and 8.1
-* v1.7.3 :
-  * fix bug and notice on reverse_left_and_right option
-* v1.7.1 :
-  * fix deprecated with PHP 7.4
-* v1.7.0 :
-  * provide bin/pcsstidy for command line usage
-  * support nested @media and @supports rules
-* v1.6.5 :
-  * fix warnings with PHP 7.3
-* v1.6.4 :
-  * preserve important comments (starting with !) in the minification `/*! Credits/Licence */`
-* v1.6.3 :
-  * border-radius shorthands optimisation, reverse_left_and_right option
-* v1.5.7 :
-  * PHP 7 compatibility, composer update, Travis CI integration
-* v1.5.6 :
-  * fixes minor bugs, mainly on CSS3 properties/units
-* v1.5.2 :
-  * is PHP 5.4+ compliant, removes use of GLOBALS, fixes some bugs, integrates CSS3 units
-  * and now available on <https://packagist.org/packages/cerdic/css-tidy>
-* v1.4 :
-  * Is the new version coming from master branch (corresponds to the initial trunk of svn repository) after beeing stabilized
-* v1.3 branch corresponds to the last stable relase published by the author.
-  * It integrates some bugfixes and a 1.3.1 version has been taged
-  * Since the original project (<http://csstidy.sourceforge.net/index.php>) has been suspended
-here is the import of <https://csstidy.svn.sourceforge.net/svnroot/csstidy> on 2010-11-14
-
-Only PHP version is here maintained
+see [CHANGELOG.md](CHANGELOG.md)
 
 ## Licence
 
 >Copyright 2005-2007 Florian Schmitz
->Copyright 2010-2019 Cedric Morin
+>Copyright 2010-2026 Cedric Morin
 >
 >CSSTidy is free software; you can redistribute it and/or modify
 >it under the terms of the GNU Lesser General Public License as published by
