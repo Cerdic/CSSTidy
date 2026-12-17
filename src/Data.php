@@ -75,6 +75,9 @@ final class Data {
 	/**
 	 * Builds the raw CSS data (formerly data.inc.php)
 	 *
+	 * The 'csstidy' branch keys evolve with the library; added along the
+	 * 3.x line: css_levels (3.1), shorthands_2 (3.1), vendor_prefixes (3.1.1).
+	 *
 	 * @return array<string,mixed>
 	 */
 	private static function defaults() {
